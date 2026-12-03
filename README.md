@@ -2,6 +2,8 @@
 
 MQTify Web is the high-performance marketing website, conversion engine, and product showcase for **MQTify**, a mobile-first, real-time IoT monitoring and control platform built for field engineers, system integrators, agritech operators, and hardware makers.
 
+test pull request 
+
 The web application pairs an editorial technical publication aesthetic with a high-contrast industrial dark mode, complete with dynamic internationalization (English & Indonesian), interactive reactive scroll-spying, and an integrated pricing matrix.
 
 ---
