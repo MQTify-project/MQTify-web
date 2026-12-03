@@ -2,215 +2,265 @@ export default {
   nav: {
     features: "Features",
     useCases: "Use Cases",
-    scenarios: "Scenarios",
+    scenarios: "Case Studies",
     pricing: "Pricing",
     cta: "Technical Chat"
   },
   hero: {
-    badge: "MQTT-Based IoT Dashboard",
-    headline: "Monitor & Control Your IoT Devices in 30 Seconds",
+    badge: "Hassle-Free MQTT IoT Dashboard",
+    headline: "Monitor & Control Your IoT Devices in Minutes",
     subheadline:
-      "Connect your local MQTT broker or MQTify Cloud to visualize real-time sensor telemetry, trigger automations, and manage device fleets without building a dashboard from scratch.",
-    ctaPrimary: "Start Free",
+      "Connect your ESP32, Arduino, or industrial PLC gateway over standard MQTT. Deploy production-ready dashboards in minutes—complete with 24/7 background alarms and historical telemetry storage without writing mobile app code from scratch.",
+    ctaPrimary: "Start Free Now",
     ctaSecondary: "Technical Chat",
-    hardwareLabel: "Hardware Ecosystem",
-    hardwareBadges: ["ESP32", "Arduino", "Modbus", "PLC", "Raspberry Pi"],
+    hardwareLabel: "Connects Directly With",
+    hardwareBadges: ["ESP32 / ESP8266", "Arduino", "Modbus RS485", "Industrial PLC", "Raspberry Pi", "LoRaWAN"],
+    videoBadges: {
+      productDemo: "APP DEMO",
+      playVideo: "Watch Demo Video",
+      comingSoon: "Demo Video Coming Soon",
+      walkthrough: "Live Mobile Walkthrough"
+    },
     preview: {
-      badge: "30-Second Preview",
-      title: "Production Node · Plant A",
+      badge: "Live Telemetry",
+      title: "Control Node · Main Plant",
       liveStatus: "LIVE · 10Hz",
-      bufferLabel: "Ring Buffer",
-      bufferValue: "98% Optimal",
+      bufferLabel: "Buffer State",
+      bufferValue: "Optimal",
       brokerStatus: "Broker Connected",
       metrics: [
-        { label: "Chiller Temp", value: "-4.2°C", trend: "Stable" },
-        { label: "Dissolved O2", value: "6.8 mg/L", trend: "+0.3" },
-        { label: "Panel Load", value: "14.2 A", trend: "Normal" }
+        { label: "Cold Room Temp", value: "-4.2°C", trend: "Stable" },
+        { label: "Dissolved Oxygen (DO)", value: "6.8 mg/L", trend: "+0.3" },
+        { label: "Conveyor Motor Load", value: "14.2 A", trend: "Normal" }
       ],
-      actuatorLabel: "Main Pump Valve",
+      actuatorLabel: "Main Circulation Pump",
       actuatorState: "ACTIVE"
     }
   },
   features: {
-    eyebrow: "Core Features",
-    title: "Built for Fast Deployment & Field Reliability",
+    eyebrow: "Field-Tested Features",
+    title: "Solving Practical Headaches of IoT Monitoring",
     subtitle:
-      "Go from local bench prototypes to production operations with a lightweight, flexible MQTT architecture.",
+      "Standard client apps stop working when your phone screen turns off. MQTify is architected for continuous 24/7 field operations.",
     coreCards: [
       {
         id: "alarms",
         icon: "notifications_active",
-        title: "24/7 In-App Alarms",
+        title: "24/7 Background Alarms",
         description:
-          "Automatically detect temperature, voltage, or offline device anomalies with instant in-app alerts whenever thresholds break."
+          "Push notifications alert your phone immediately even when the app is closed or locked. The moment sensor telemetry breaches threshold limits, you get notified on site."
       },
       {
         id: "slide-confirm",
         icon: "swipe_right",
-        title: "Actuator Slide-to-Confirm",
+        title: "Accidental Tap Protection",
         description:
-          "Prevent accidental taps when switching industrial pumps, valves, or relays using a two-step slide-to-confirm control."
+          "Accidental screen taps can shut down critical conveyor motors or pond aerators. MQTify uses slide-to-confirm triggers and PIN lockouts to protect commands."
       },
       {
         id: "stream",
         icon: "speed",
-        title: "10Hz Data Stream",
+        title: "Smooth 10Hz Streaming",
         description:
-          "Visualize high-frequency sensor telemetry at up to 10 updates per second smoothly without overwhelming your hardware."
+          "High-frequency sensor updates stream smoothly without causing chart lag or crashing mobile browsers. Numeric readouts and gauges stay snappy."
       }
     ],
     comparison: {
-      title: "Local App Mode vs. MQTify Cloud",
+      title: "Local Client Mode vs. MQTify Cloud",
       subtitle:
-        "Choose the deployment mode that best fits your development stage and infrastructure requirements.",
+        "Use free local mode for lab prototyping and bench checks. Upgrade to Cloud when devices operate around the clock.",
       columns: {
-        feature: "Capability",
-        local: "Local App Mode",
-        cloud: "MQTify Cloud"
+        feature: "Requirement",
+        local: "Local Client Mode (BYOB)",
+        cloud: "MQTify Cloud Service"
       },
       rows: [
         {
           feature: "MQTT Broker",
-          local: "Self-hosted broker (LAN / VPS)",
-          cloud: "Managed Cloud Broker (TLS)"
+          local: "Bring your own broker (LAN / self-hosted)",
+          cloud: "Managed, zero-config TLS broker cluster"
         },
         {
           feature: "Remote Access",
-          local: "Local network / VPN",
-          cloud: "Anywhere over the internet"
+          local: "Local network only or complex VPN",
+          cloud: "Accessible anywhere over secure HTTPS/WSS"
         },
         {
-          feature: "Data Retention",
-          local: "Real-time only (no cloud storage)",
-          cloud: "Up to 365 days time-series"
+          feature: "Historical Retention",
+          local: "Volatile RAM buffer (lost upon closing)",
+          cloud: "Up to 365-day time-series data retention"
         },
         {
-          feature: "Alerts & Notifications",
-          local: "Local in-app alarms",
-          cloud: "Push, Webhook & WhatsApp alerts"
+          feature: "Background Alarms",
+          local: "Stops when the phone locks",
+          cloud: "24/7 server-side rules push instant alarms"
         },
         {
           feature: "Team Collaboration",
-          local: "Single device setup",
-          cloud: "Multi-user & role-based access"
+          local: "Isolated to a single phone",
+          cloud: "Multi-device layout sync with role controls"
         }
       ]
     },
     cloudPillars: {
-      title: "4 Pillars of MQTify Cloud",
+      title: "4 Pillars of MQTify Cloud Infrastructure",
       subtitle:
-        "Managed infrastructure so your team can stay focused on hardware and business logic.",
+        "Focus on calibrating field sensors and hardware reliability while we handle server uptime and security.",
       items: [
         {
           id: "managed-broker",
           icon: "cloud_done",
           title: "Managed Broker",
           description:
-            "TLS/SSL-encrypted MQTT broker with per-device token authentication and managed uptime."
+            "EMQX cluster with dynamic ACL isolation and automated TLS certificates. No server maintenance required."
         },
         {
           id: "historical-analytics",
           icon: "timeline",
-          title: "Historical Analytics",
+          title: "Historical Logs & Export",
           description:
-            "Automatically record time-series data, compare daily to yearly trends, and export to CSV anytime."
+            "Telemetry is logged continuously into time-series databases. Review operational trends and export CSV/PDF reports anytime."
         },
         {
           id: "depletion-forecast",
           icon: "query_stats",
           title: "Depletion Forecast",
           description:
-            "Project fuel, feed, or tank consumption rates so you can replenish before stock runs out."
+            "Runway projections for feed silos and storage tanks based on real-world consumption curves before stock depletes."
         },
         {
           id: "actionable-insights",
           icon: "insights",
-          title: "Actionable Insights",
+          title: "Predictive Anomaly Warnings",
           description:
-            "Turn thousands of raw data points into clear operational recommendations and preventive maintenance."
+            "Detect motor vibration anomalies or thermal drift before equipment suffers costly breakdowns in the field."
         }
       ]
     }
   },
-useCases: {
-    eyebrow: "Built for Different Needs",
-    title: "One App That Scales With Your Project",
-    subtitle: "From testing a single microcontroller on a lab bench to monitoring dozens of active client sites across commercial operations.",
+  useCases: {
+    eyebrow: "Field Applications",
+    title: "One Platform That Scales With Your Fleet",
+    subtitle: "From building single prototype devices to managing dozens of active client factory sites.",
     items: [
       {
-        badge: "B2B, Panel Makers & System Integrators",
-        title: "Deliver a Monitoring App Under Your Own Brand Without Hiring a Mobile Dev Team",
-        description: "When you build control panels or integrate factory automation, clients often ask for mobile monitoring access. With MQTify's white-label option, you can hand over a branded app without building and maintaining backend servers from scratch.",
+        badge: "B2B, Integrators & Panel Builders",
+        title: "Deliver Branded Monitoring Portals Without Hiring a Mobile Dev Team",
+        description: "When integrating factory automation or assembling control panels, clients demand mobile access. With MQTify white-labeling, deliver an app under your company brand without building backend servers from scratch.",
         features: [
-          "<strong>Your Brand and Domain:</strong> Custom-branded mobile APK and web portal using your company logo and domain (<code class='font-mono text-xs bg-surface-container px-1.5 py-0.5 rounded'>iot.yourcompany.com</code>).",
-          "<strong>Multi-Client Isolation:</strong> Each factory or client project is provisioned in an isolated workspace backed by a private EMQX broker instance so client data never mixes.",
-          "<strong>Operational Safety & Custom Widgets:</strong> Includes <em>slide-to-confirm</em> controls, PIN lockouts, up to 365 days of historical retention, and a custom widget development SLA."
+          {
+            title: "Your Brand and Domain",
+            description: "Custom-branded mobile APK and web portal using your corporate identity and domain",
+            code: "iot.yourcompany.com"
+          },
+          {
+            title: "Strict Multi-Client Isolation",
+            description: "Every factory client is provisioned in a dedicated workspace so telemetry and controls never mix.",
+            code: null
+          },
+          {
+            title: "Industrial-Grade Safeguards",
+            description: "Equipped with slide-to-confirm switches, PIN authorization, extended history, and custom widget SLAs.",
+            code: null
+          }
+        ],
+        mockup: {
+          plantName: "Karawang Plant - Line 2",
+          motorLabel: "Conveyor Motor Status",
+          motorStatus: "Running Normal",
+          tempLabel: "Bearing Temp",
+          vibLabel: "RMS Vibration",
+          sliderLabel: "Slide to confirm control"
+        }
+      },
+      {
+        badge: "Agriculture & Aquaculture",
+        title: "Monitor Water Quality & Tank Levels Without Constant Manual Rounds",
+        description: "Pond water parameters or silo levels can drop without warning in the middle of the night. With specialized field widgets and automated alerts, spot issues early and take corrective action remotely.",
+        features: [
+          {
+            title: "Instant Push Notifications",
+            description: "Alarms sound on operator phones the moment DO, pH, or temperatures cross safe thresholds.",
+            code: null
+          },
+          {
+            title: "Field-Specific Widgets",
+            description: "Built-in components for water radars, soil moisture profiles, and feed silo depletion runways.",
+            code: null
+          },
+          {
+            title: "Remote Actuator Control",
+            description: "Track water trends and safely toggle paddlewheel aerators or irrigation pumps from one dashboard.",
+            code: null
+          }
         ]
       },
       {
-        badge: "Agriculture, Aquaculture & Small Factory Lines",
-        title: "Track Water Levels, Soil Moisture, and Silo Stock Without Constant Manual Rounds",
-        description: "Changes in water levels, soil moisture, or feed tank stock can happen outside working hours. With field-specific widgets and direct in-app alarm notifications, you can spot anomalies earlier and act remotely.",
+        badge: "Students, Labs & Hardware Makers",
+        title: "Focus on Perfecting Hardware & Sensors—Let MQTify Handle the UI",
+        description: "Engineering research slows down when weeks are wasted building throwaway Android apps and WebSocket backends. Connect your microcontrollers to MQTify for immediate visual telemetry.",
         features: [
-          "<strong>Direct In-App Alarm Notifications:</strong> Push alerts reach operators' phones automatically as soon as sensor readings drift outside set thresholds, even when the app is closed.",
-          "<strong>Field Widgets & Depletion Forecast:</strong> Built-in components for water radar, soil depth moisture profiles, silo fill monitors, and <em>depletion forecasts</em> to estimate remaining feed or tank runway.",
-          "<strong>History, Reports & Remote Control:</strong> Review daily trends, receive automated CSV/PDF reports, and toggle pumps or aerators directly from the same dashboard."
-        ]
-      },
-      {
-        badge: "Students, Research Labs & Hardware Makers",
-        title: "Focus on Perfecting Your Hardware and Sensors, Not Coding a UI from Scratch",
-        description: "When working on a thesis project, university lab research, or a new hardware prototype, building a custom Android and web interface takes up valuable time. MQTify connects straight to your own MQTT broker or our managed cloud broker.",
-        features: [
-          "<strong>Bring Your Own Broker (BYOB):</strong> Start for free using your own self-hosted or public MQTT broker during early prototyping and bench testing.",
-          "<strong>Managed Broker & Cloud Sync Options:</strong> Choose <em>Broker Only</em> if you just need a secure TLS MQTT pipe with REST API tokens, or <em>Maker / Pro</em> for 7-day cloud retention and cross-device sync.",
-          "<strong>Clean Interface for Demos:</strong> Structured widget layouts with smooth 10Hz updates help you present your device clearly during thesis defenses, competitions, or field trials."
+          {
+            title: "Bring Your Own Broker (BYOB)",
+            description: "Start free using self-hosted Mosquitto on your local network or public brokers during bench testing.",
+            code: null
+          },
+          {
+            title: "Seamless Cloud Upgrade",
+            description: "Need TLS security or cross-device sync? Upgrade to Cloud tiers without modifying microcontroller firmware.",
+            code: null
+          },
+          {
+            title: "Clean Presentation Layouts",
+            description: "Polished, responsive widget grids ready for defense presentations, competitions, and user trials.",
+            code: null
+          }
         ]
       }
     ]
   },
   scenarios: {
-    eyebrow: "Real-World Scenarios",
-    title: "How MQTify Fits Into Three Practical Workflows",
-    subtitle: "An overview of how field hardware connects through MQTT to a mobile monitoring screen across different use cases.",
-    situationLabel: "Field Situation",
+    eyebrow: "Case Studies",
+    title: "How MQTify Works in Real Field Workflows",
+    subtitle: "A straightforward path from sensor hardware to a clean monitoring screen on your phone.",
+    situationLabel: "Field Challenge",
     solutionLabel: "Workflow with MQTify",
-    benefitLabel: "Key Benefit",
+    benefitLabel: "Direct Benefit",
     items: [
       {
         id: "b2b",
-        tag: "B2B & Integrators",
+        tag: "Integrator & Panel",
         icon: "precision_manufacturing",
-        title: "Panel Makers & PLC Integrators",
-        situation: "Factory clients request mobile access to monitor their equipment, while your team focuses on panel fabrication and PLC installation without an in-house mobile app.",
-        solution: "A Modbus/PLC gateway publishes data to a private MQTT broker. Clients monitor panel and machine status through your branded app, protected by <em>slide-to-confirm</em> controls.",
-        benefit: "Deliver a polished monitoring app to clients without building a backend and Android client from zero."
+        title: "Panel Builders & PLC Integrators",
+        situation: "Factory clients request phone monitoring for power meters and breakers, but your team specializes in electrical and PLC hardware rather than app development.",
+        solution: "Install a Modbus-to-MQTT gateway inside the panel. Clients monitor machines via a branded app equipped with slide-to-confirm protection.",
+        benefit: "Deliver a polished digital interface to clients without hiring software developers."
       },
       {
         id: "agri",
-        tag: "Agri & Aquaculture",
+        tag: "Aquaculture & Farm",
         icon: "water_drop",
         title: "Shrimp Ponds & Greenhouses",
-        situation: "Water level, soil moisture, or feed silo sensors are already installed, yet operators still check manually because alerts stop whenever the phone app is closed.",
-        solution: "Sensor streams are evaluated continuously on the server. When readings cross thresholds, MQTify pushes an alarm straight to the app and tracks projected feed silo runway.",
-        benefit: "Operators catch water condition shifts or low tank levels earlier without watching their screens all day."
+        situation: "Sensors are installed in the ponds, but operators still perform manual night checks because standard apps do not fire alarms when phones are locked.",
+        solution: "The cloud server monitors streams 24/7. When dissolved oxygen drops, operators' phones ring with loud alarms while estimating silo feed runway.",
+        benefit: "Prevent harvest losses from sudden oxygen drops without needing around-the-clock screen monitoring."
       },
       {
         id: "makers",
-        tag: "Labs & Prototypes",
+        tag: "Research & Prototyping",
         icon: "memory",
-        title: "Thesis Projects & Hardware Startups",
-        situation: "Hardware development slows down when too much time goes into building custom dashboard apps and maintaining brokers just to plot readings and test switches.",
-        solution: "Connect ESP32 or Arduino to an MQTT broker (BYOB or MQTify's managed broker), arrange dashboard widgets directly in the app, and upgrade to Cloud when you need backups and history.",
-        benefit: "Keep your focus on sensor calibration and hardware reliability while your monitoring interface is already ready."
+        title: "Thesis Projects & IoT Startups",
+        situation: "Valuable development weeks are lost designing mobile UIs and configuring servers instead of tuning sensor accuracy and firmware.",
+        solution: "Stream JSON from an ESP32 to MQTT, arrange widgets in the MQTify app within minutes, and demonstrate devices reliably.",
+        benefit: "Deliver smooth project presentations and defenses with professional dashboards and zero server maintenance."
       }
     ]
   },
   pricing: {
+    swipeHint: "Swipe horizontally to compare all plans",
     eyebrow: "Plans & Pricing",
-    title: "Start Free, Upgrade as Your Fleet Grows",
-    subtitle:
-      "Transparent pricing with no hidden fees. Use Local Mode free or choose a Cloud plan built for your scale.",
+    title: "Start Free, Upgrade as Your Device Fleet Grows",
+    subtitle: "Transparent pricing with no hidden charges. Choose from free local modes to dedicated enterprise infrastructure.",
     billing: {
       monthly: "Monthly",
       yearly: "Yearly (Save 2 Months)",
@@ -225,41 +275,39 @@ useCases: {
         badge: "",
         highlighted: false,
         contactOnly: false,
-        description:
-          "For makers, researchers, and early commercial deployments needing reliable remote access.",
+        description: "For advanced makers, university research, and early field deployments needing remote connectivity.",
         monthlyPrice: "$6",
         yearlyPrice: "$60",
         limits: {
-          devices: "Up to 15 devices",
+          devices: "Up to 15 active devices",
           retention: "90-day data retention"
         },
         features: [
-          "Managed MQTT Cloud Broker (TLS)",
-          "24/7 in-app alarms & push alerts",
-          "Slide-to-confirm actuators & 10Hz stream",
-          "Historical CSV data export"
+          "Managed Cloud MQTT Broker (Secure TLS)",
+          "24/7 background in-app alarms and push alerts",
+          "Slide-to-confirm actuators and 10Hz stream",
+          "Historical CSV log downloads"
         ],
         cta: "Choose Maker / Pro"
       },
       {
         id: "business-core",
         name: "Business Core",
-        badge: "Popular",
+        badge: "Most Popular",
         highlighted: true,
         contactOnly: false,
-        description:
-          "For farms, factories, and operations teams relying on analytics and team collaboration.",
+        description: "For commercial shrimp farms, greenhouses, and mid-sized industrial factory lines.",
         monthlyPrice: "$19",
         yearlyPrice: "$190",
         limits: {
-          devices: "Up to 75 devices",
+          devices: "Up to 75 active devices",
           retention: "365-day data retention"
         },
         features: [
           "Everything in Maker / Pro",
-          "Depletion Forecast & Actionable Insights",
-          "Multi-user team access & role permissions",
-          "Webhooks & WhatsApp alerts"
+          "Depletion Forecast for silos & tanks",
+          "Multi-user team access and role permissions",
+          "Webhook integration and priority emergency alerts"
         ],
         cta: "Choose Business Core"
       },
@@ -269,66 +317,63 @@ useCases: {
         badge: "",
         highlighted: false,
         contactOnly: true,
-        description:
-          "For system integrators and IoT solution providers delivering under their own domain and brand.",
+        description: "For system integrators, panel builders, and industrial IoT OEM solution providers.",
         monthlyPrice: "Custom",
         yearlyPrice: "Custom",
         limits: {
-          devices: "Unlimited devices",
-          retention: "Custom retention & SLA"
+          devices: "Unlimited device capacity",
+          retention: "Custom retention and tailored SLA"
         },
         features: [
-          "Custom domain & white-label branding",
-          "Per-client tenant isolation",
-          "Dedicated broker cluster & API",
-          "Priority engineering support"
+          "Branded APK and web portal under your domain",
+          "Isolated tenant management per client",
+          "Dedicated private broker cluster",
+          "Direct priority engineering support"
         ],
-        cta: "Contact Us"
+        cta: "Discuss Requirements"
       }
     ],
     row2: [
       {
         id: "free-community",
         name: "Free / Community",
-        description:
-          "Use Local App Mode free forever with your own MQTT broker on LAN or VPS.",
-        price: "Free",
+        description: "Use the local client app free forever with your own self-hosted or LAN MQTT broker.",
+        price: "$0",
         limits: "Up to 3 devices · No cloud retention",
         features: [
-          "Local broker connection without internet",
-          "Core widgets & live topic inspection"
+          "Runs offline on local networks without internet",
+          "Standard dashboard widgets and live topic inspector"
         ],
-        cta: "Start Free"
+        cta: "Start Free Now"
       },
       {
         id: "broker-only",
-        name: "Standalone Broker Only",
-        description:
-          "Need a managed TLS MQTT broker without the dashboard UI for your own external integrations.",
+        name: "Standalone Cloud Broker",
+        description: "Headless, secure TLS MQTT broker pipe without our visual dashboard for external integrations.",
         monthlyPrice: "$3",
         yearlyPrice: "$30",
-        limits: "Up to 50 connections · 99.9% uptime",
+        limits: "Up to 50 active connections · 99.9% Uptime SLA",
         features: [
-          "Dedicated namespace & token auth",
-          "MQTT v3.1.1 & v5.0 compatible"
+          "Private topic namespace and token authentication",
+          "Compatible with MQTT v3.1.1 and v5.0"
         ],
         cta: "Choose Broker Only"
       }
     ]
   },
   consultation: {
-    eyebrow: "IoT Architecture Consultation",
-    title: "Need a Technical Chat About Your IoT Project?",
+    eyebrow: "Technical Inquiry",
+    title: "Need to Confirm Your Hardware Setup with MQTify?",
     description:
-      "Share your sensors, microcontrollers, protocols, or target device count. Our engineering team will help you design the cleanest MQTT integration.",
+      "Tell us what sensors, microcontrollers, or PLCs you are using. Our engineering team will outline the cleanest and most efficient MQTT schema for your setup.",
     whatsappMessage:
-      "Hi MQTify team, I'd like to have a technical chat about integrating an IoT dashboard for our project.",
+      "Hi MQTify team, I would like to discuss technical compatibility for our IoT hardware with the MQTify dashboard.",
     cta: "Chat on WhatsApp",
-    note: "Direct response from our engineering team — no scripted sales pitch."
+    note: "Direct reply from our technical engineering team—no automated marketing bots."
   },
   footer: {
     tagline:
-      "MQTT-based IoT dashboard platform for real-time monitoring and remote device control.",
+      "MQTT-based IoT dashboard app for real-time monitoring and remote field device control.",
     copyrightPrefix: "©",
     copyrightSuffix: "MQTify. All rights reserved."
   }

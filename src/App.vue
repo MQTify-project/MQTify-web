@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted } from 'vue';
 import { useTheme } from './composables/useTheme';
+import { useScrollReveal } from './composables/useScrollReveal';
 import AppHeader from './components/AppHeader.vue';
 import HeroSection from './components/HeroSection.vue';
 import FeaturesSection from './components/FeaturesSection.vue';
@@ -12,12 +13,13 @@ import AppFooter from './components/AppFooter.vue';
 
 const { initTheme } = useTheme();
 onMounted(() => initTheme());
+useScrollReveal();
 </script>
 
 <template>
   <div class="min-h-screen bg-surface text-on-surface">
     <AppHeader />
-    <main class="pt-16">
+    <main class="pt-14 sm:pt-16">
       <HeroSection />
       <FeaturesSection />
       <UseCasesSection />

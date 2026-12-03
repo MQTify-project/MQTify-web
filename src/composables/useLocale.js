@@ -3,18 +3,38 @@ import id from '../locales/id';
 import en from '../locales/en';
 
 const STORAGE_KEY = 'mqtify-locale';
-const locale = ref(localStorage.getItem(STORAGE_KEY) || 'id');
-
 const dictionaries = { id, en };
 
+const getInitialLocale = () => {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && dictionaries[saved]) return saved;
+  } catch (err) {
+    console.warn('Unable to read saved locale preference:', err);
+  }
+  return 'id';
+};
+
+const locale = ref(getInitialLocale());
+
+if (typeof document !== 'undefined') {
+  document.documentElement.lang = locale.value;
+}
+
 export function useLocale() {
-  const t = computed(() => dictionaries[locale.value]);
+  const t = computed(() => dictionaries[locale.value] || dictionaries.id);
 
   const setLocale = (lang) => {
     if (!dictionaries[lang]) return;
     locale.value = lang;
-    document.documentElement.lang = lang;
-    localStorage.setItem(STORAGE_KEY, lang);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang;
+    }
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch (err) {
+      console.warn('Unable to persist locale preference:', err);
+    }
   };
 
   return { locale, t, setLocale };

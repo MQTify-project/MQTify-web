@@ -62,55 +62,70 @@
 }
 
 [data-theme="dark"] {
-  --color-on-secondary: 231 246 236;
-  --color-on-primary-fixed-variant: 0 255 135;
-  --color-on-secondary-container: 231 246 236;
-  --color-background: 8 15 12;
-  --color-tertiary-fixed: 35 58 47;
-  --color-on-primary-container: 8 15 12;
-  --color-secondary-fixed: 191 255 221;
-  --color-surface-container-highest: 43 65 54;
-  --color-surface-container-high: 34 54 44;
-  --color-primary-fixed: 28 51 39;
+  /* Text & Labels */
+  --color-on-secondary: 241 245 249;
+  --color-on-primary-fixed-variant: 52 211 153; /* Soft Emerald */
+  --color-on-secondary-container: 241 245 249;
+  --color-on-primary-container: 6 22 15;        /* Deep contrast text inside buttons */
+  --color-on-primary: 6 22 15;
+  --color-on-surface: 248 250 252;             /* Crisp Slate 50 text */
+  --color-on-surface-variant: 148 163 184;     /* Neutral Slate 400 for secondary text */
+  --color-on-background: 248 250 252;
+  --color-on-tertiary: 6 22 15;
+  --color-on-tertiary-fixed: 241 245 249;
+  --color-on-tertiary-fixed-variant: 148 163 184;
+  --color-on-tertiary-container: 6 22 15;
+  --color-on-secondary-fixed: 6 22 15;
+  --color-on-secondary-fixed-variant: 6 22 15;
+  --color-on-primary-fixed: 52 211 153;
+
+  /* Canvas & Neutral Surfaces (Clean Obsidian / Neutral Graphite - NO muddy swamp tint) */
+  --color-background: 13 17 23;                /* #0d1117 - Pure technical dark */
+  --color-surface: 13 17 23;
+  --color-surface-dim: 13 17 23;
+  --color-surface-bright: 22 27 34;
+  --color-surface-container-lowest: 22 27 34;  /* #161b22 - Crisp elevated card surface */
+  --color-surface-container-low: 28 33 40;
+  --color-surface-container: 33 39 48;
+  --color-surface-container-high: 40 46 56;
+  --color-surface-container-highest: 48 54 65;
+  --color-surface-variant: 33 39 48;
+
+  /* Refined Mint / Emerald Accent (Punchy without blinding glare) */
+  --color-primary: 52 211 153;                 /* #34d399 - Emerald 400 for badges & icons */
+  --color-primary-container: 16 185 129;       /* #10b981 - Emerald 500 for primary buttons */
+  --color-primary-fixed: 16 44 32;             /* Subtle dark emerald tint for badge backgrounds */
+  --color-primary-fixed-dim: 16 185 129;
+  --color-inverse-primary: 16 185 129;
+  --color-surface-tint: 52 211 153;
+
+  /* Secondary & Tertiary Tones */
+  --color-secondary: 148 163 184;
+  --color-secondary-container: 28 33 40;
+  --color-secondary-fixed: 167 243 208;
+  --color-secondary-fixed-dim: 52 211 153;
+  --color-tertiary: 110 231 183;
   --color-tertiary-container: 16 185 129;
-  --color-on-primary: 8 15 12;
-  --color-surface-container: 31 48 39;
-  --color-on-tertiary-fixed: 231 246 236;
-  --color-inverse-on-surface: 231 246 236;
-  --color-on-surface-variant: 187 207 194;
-  --color-inverse-surface: 8 15 12;
-  --color-primary-container: 0 255 135;
-  --color-surface-container-lowest: 23 34 28;
-  --color-surface-dim: 8 15 12;
-  --color-on-error-container: 255 218 214;
-  --color-on-error: 8 15 12;
-  --color-on-background: 231 246 236;
-  --color-error: 255 180 171;
-  --color-primary-fixed-dim: 5 150 105;
-  --color-on-tertiary-fixed-variant: 187 207 194;
-  --color-inverse-primary: 0 255 135;
-  --color-on-primary-fixed: 0 255 135;
-  --color-surface-bright: 31 48 39;
-  --color-outline: 187 207 194;
-  --color-surface-container-low: 20 31 25;
-  --color-surface-variant: 43 65 54;
-  --color-primary: 124 255 185;
-  --color-on-secondary-fixed: 8 15 12;
-  --color-secondary-fixed-dim: 16 185 129;
-  --color-error-container: 86 31 29;
-  --color-surface-tint: 0 255 135;
-  --color-outline-variant: 130 155 139;
-  --color-on-surface: 231 246 236;
-  --color-on-tertiary: 8 15 12;
-  --color-tertiary-fixed-dim: 5 150 105;
-  --color-secondary-container: 34 54 44;
-  --color-tertiary: 124 255 185;
-  --color-secondary: 187 207 194;
-  --color-on-secondary-fixed-variant: 8 15 12;
-  --color-on-tertiary-container: 8 15 12;
-  --color-surface: 8 15 12;
-  --section-tint: rgba(8, 15, 12, 0.96);
-  --focus: #00ff87;
+  --color-tertiary-fixed: 28 33 40;
+  --color-tertiary-fixed-dim: 52 211 153;
+
+  /* Clean Borders */
+  --color-outline: 51 65 85;                  
+  --color-outline-variant: 39 48 60;
+
+  /* Errors */
+  --color-error: 248 113 113;
+  --color-error-container: 69 10 10;
+  --color-on-error: 13 17 23;
+  --color-on-error-container: 254 202 202;
+
+  /* Inverses */
+  --color-inverse-surface: 248 250 252;
+  --color-inverse-on-surface: 13 17 23;
+
+  /* Section Backdrop Tint & Focus Ring */
+  --section-tint: rgba(13, 17, 23, 0.94);
+  --focus: #10b981;
 }
 
 section[id], #video-preview {
@@ -122,3 +137,7 @@ section[id], #video-preview {
 #pricing { background-image: linear-gradient(var(--section-tint), var(--section-tint)), url("../assets/9.png"); }
 #consultation { background-image: linear-gradient(var(--section-tint), var(--section-tint)), url("../assets/10.png"); }
 footer { background-image: linear-gradient(var(--section-tint), var(--section-tint)), url("../assets/11.png"); }
+
+
+
+
