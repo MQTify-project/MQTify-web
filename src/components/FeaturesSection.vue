@@ -1,7 +1,50 @@
 <script setup>
+import { ref } from 'vue';
 import { useLocale } from '../composables/useLocale';
 
-const { t } = useLocale();
+const { t, locale } = useLocale();
+
+const activeLang = ref('cpp');
+const copied = ref(false);
+
+const snippets = {
+  cpp: `#include <WiFi.h>
+#include <PubSubClient.h>
+
+const char* topic = "mqtify/v1/subang-pond-02/telemetry";
+
+void loop() {
+  // Read optical DO probe via ADC or RS485
+  float do_val = readOpticalProbe();
+
+  char payload[128];
+  snprintf(payload, sizeof(payload), "{\\"do\\":%.2f,\\"temp\\":%.1f}", do_val, readWaterTemp());
+
+  client.publish(topic, payload);
+  delay(1000); // MQTify handles 10Hz streams effortlessly
+}`,
+  python: `import json, time
+import paho.mqtt.client as mqtt
+
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+client.tls_set()
+client.connect("broker.mqtify.io", 8883)
+
+while True:
+    payload = json.dumps({"do": 4.18, "temp": 29.4})
+    client.publish("mqtify/v1/subang-pond-02/telemetry", payload, qos=1)
+    time.sleep(1.0)`
+};
+
+const copySnippet = async () => {
+  try {
+    await navigator.clipboard.writeText(snippets[activeLang.value]);
+    copied.value = true;
+    setTimeout(() => { copied.value = false; }, 1800);
+  } catch {
+    // Clipboard API unavailable
+  }
+};
 </script>
 
 <template>
@@ -28,12 +71,12 @@ const { t } = useLocale();
         <article
           v-for="card in t.features.coreCards"
           :key="card.id"
-          class="rounded-2xl bg-surface-container-low p-space-md sm:p-space-lg border border-outline-variant/25 shadow-sm flex flex-col gap-space-sm"
+          class="rounded-xl bg-surface-container-low p-space-md sm:p-space-lg border border-outline-variant/30 shadow-sm flex flex-col gap-space-sm"
         >
           <div
-            class="w-11 h-11 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center"
+            class="w-10 h-10 rounded-lg bg-surface-container border border-outline-variant/30 text-on-surface flex items-center justify-center"
           >
-            <span class="material-symbols-outlined">{{ card.icon }}</span>
+            <span class="material-symbols-outlined text-[20px]">{{ card.icon }}</span>
           </div>
           <h3 class="font-headline-sm text-lg sm:text-headline-sm text-on-surface pt-1 font-semibold">
             {{ card.title }}
@@ -44,8 +87,57 @@ const { t } = useLocale();
         </article>
       </div>
 
+      <!-- Copy-Paste Firmware Quickstart -->
+      <div class="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/90 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs font-semibold text-slate-200">
+              {{ locale === 'id' ? 'Quickstart Firmware' : 'Firmware Quickstart' }}
+            </span>
+            <div class="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800">
+              <button
+                type="button"
+                @click="activeLang = 'cpp'"
+                :class="[
+                  'font-mono text-[11px] px-2.5 py-1 rounded-md transition-colors',
+                  activeLang === 'cpp' ? 'bg-slate-800 text-slate-100 font-semibold' : 'text-slate-400 hover:text-slate-200'
+                ]"
+              >
+                ESP32 / C++
+              </button>
+              <button
+                type="button"
+                @click="activeLang = 'python'"
+                :class="[
+                  'font-mono text-[11px] px-2.5 py-1 rounded-md transition-colors',
+                  activeLang === 'python' ? 'bg-slate-800 text-slate-100 font-semibold' : 'text-slate-400 hover:text-slate-200'
+                ]"
+              >
+                Python
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="hidden sm:inline font-mono text-xs text-slate-400">
+              1883 / 8883 TLS · QoS 1 · ~48 B
+            </span>
+            <button
+              type="button"
+              @click="copySnippet"
+              class="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[14px]">{{ copied ? 'check' : 'content_copy' }}</span>
+              <span>{{ copied ? (locale === 'id' ? 'Disalin' : 'Copied') : (locale === 'id' ? 'Salin' : 'Copy') }}</span>
+            </button>
+          </div>
+        </div>
+
+        <pre class="p-4 overflow-x-auto font-mono text-xs leading-relaxed text-slate-200"><code>{{ snippets[activeLang] }}</code></pre>
+      </div>
+
       <!-- Middle Comparison: Local App Mode vs. MQTify Cloud -->
-      <div class="rounded-2xl bg-surface-container-low border border-outline-variant/25 p-4 sm:p-space-lg lg:p-space-xl space-y-4">
+      <div class="rounded-xl bg-surface-container-low border border-outline-variant/30 p-4 sm:p-space-lg lg:p-space-xl space-y-4">
         <div class="max-w-2xl space-y-1">
           <h3 class="font-headline-md text-lg sm:text-headline-md text-on-surface font-bold">
             {{ t.features.comparison.title }}
@@ -72,8 +164,8 @@ const { t } = useLocale();
                 </span>
                 <p class="text-on-surface-variant leading-snug break-words">{{ row.local }}</p>
               </div>
-              <div class="p-2 rounded-lg bg-primary/10 border border-primary/20">
-                <span class="block text-[10px] uppercase font-bold text-primary mb-0.5">
+              <div class="p-2 rounded-lg bg-surface-container-low border border-outline-variant/30">
+                <span class="block text-[10px] uppercase font-mono font-bold text-emerald-400 mb-0.5">
                   {{ t.features.comparison.columns.cloud }}
                 </span>
                 <p class="text-on-surface font-semibold leading-snug break-words">{{ row.cloud }}</p>
@@ -135,11 +227,11 @@ const { t } = useLocale();
           <article
             v-for="pillar in t.features.cloudPillars.items"
             :key="pillar.id"
-            class="rounded-2xl bg-surface-container-low p-4 sm:p-5 border border-outline-variant/30 flex flex-col justify-between hover:border-primary/40 transition-colors"
+            class="rounded-xl bg-surface-container-low p-4 sm:p-5 border border-outline-variant/30 flex flex-col justify-between transition-colors"
           >
             <div>
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3">
-                <span class="material-symbols-outlined text-[22px]">{{ pillar.icon }}</span>
+              <div class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant/30 text-on-surface flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-[20px]">{{ pillar.icon }}</span>
               </div>
               <h4 class="font-headline-sm text-base text-on-surface font-bold">
                 {{ pillar.title }}

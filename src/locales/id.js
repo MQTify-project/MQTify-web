@@ -1,5 +1,6 @@
 export default {
   nav: {
+    architecture: "Arsitektur",
     features: "Fitur",
     useCases: "Penerapan",
     scenarios: "Studi Kasus",
@@ -37,32 +38,202 @@ export default {
       actuatorState: "MENYALA"
     }
   },
+  architecture: {
+    eyebrow: "Posisi MQTify di Layer IoT",
+    title: "Jembatan Praktis Antara Alat Lapangan & Layar HP Anda",
+    subtitle:
+      "Sambungkan perangkat MQTT Anda langsung ke MQTify—tanpa harus beli server sendiri, pusing urus instalasi Docker, atau coding aplikasi Android dari nol.",
+    flows: {
+      telemetry: "Data Sensor (MQTT)",
+      commands: "Perintah Kontrol",
+      alerts: "Tampilan Live & Alarm 24/7",
+      actions: "Aksi Operator"
+    },
+    protocols: ["MQTT", "Gateway Modbus", "PLC", "ESP32", "LoRaWAN"],
+    layers: {
+      hardware: {
+        title: "Perangkat di Lapangan",
+        items: [
+          {
+            icon: "memory",
+            title: "Mikrokontroler & Sensor",
+            desc: "ESP32, Arduino, dan Raspberry Pi yang mengirim JSON lewat MQTT."
+          },
+          {
+            icon: "router",
+            title: "Gateway Industri",
+            desc: "Gateway Modbus RS485, PLC, atau LoRaWAN yang diteruskan ke MQTT."
+          },
+          {
+            icon: "settings_remote",
+            title: "Relay & Aktuator",
+            desc: "Pompa air, kincir tambak, katup, dan panel kontrol motor."
+          }
+        ]
+      },
+      platform: {
+        title: "Platform MQTify",
+        subtitle: "Broker MQTT, sistem alarm & dashboard HP dalam satu tempat",
+        badge: "Tanpa Ribet Server",
+        footerNote: "Bisa pakai broker sendiri (BYOB) atau langsung MQTify Cloud",
+        pillars: [
+          {
+            icon: "hub",
+            title: "Hubungkan",
+            points: ["Broker Cloud TLS", "Pakai Broker Sendiri", "Format JSON Standar"]
+          },
+          {
+            icon: "monitoring",
+            title: "Pantau",
+            points: ["Stream Live 10Hz", "Widget Radar & Gauge", "Riwayat 365 Hari"]
+          },
+          {
+            icon: "notifications_active",
+            title: "Peringatan",
+            points: ["Pantauan Server 24/7", "Push Notification", "Prediksi Stok Habis"]
+          },
+          {
+            icon: "swipe_right",
+            title: "Kendalikan",
+            points: ["Geser Konfirmasi", "Kunci PIN Tombol", "Kontrol Relay Aman"]
+          }
+        ]
+      },
+      users: {
+        title: "Tim & Klien Anda",
+        items: [
+          {
+            icon: "engineering",
+            title: "Operator & Petambak",
+            desc: "Terima alarm 24/7 dan nyalakan pompa atau kincir langsung dari HP."
+          },
+          {
+            icon: "storefront",
+            title: "Integrator & Klien",
+            desc: "Serahkan aplikasi berlogo perusahaan sendiri tanpa bikin tim software."
+          },
+          {
+            icon: "school",
+            title: "Mahasiswa & Maker",
+            desc: "Langsung punya tampilan rapi 10Hz untuk demo, lomba, atau sidang."
+          }
+        ],
+        footer: "Siap pakai di Android & Web—tidak perlu coding tampilan lagi."
+      }
+    },
+    insight: {
+      eyebrow: "Pipeline Telemetri & Aturan",
+      title: "Dari Data Mentah MQTT Menjadi Peringatan & Aksi Nyata",
+      subtitle:
+        "Jangan cuma memandangi log JSON yang terus berjalan. MQTify otomatis membaca payload sensor, mendeteksi anomali, dan langsung mengirim alarm ke HP Anda.",
+      tabs: [
+        { id: "ingest", icon: "data_object", label: "1. Terima Data" },
+        { id: "alert", icon: "warning", label: "2. Peringatan" },
+        { id: "action", icon: "touch_app", label: "3. Aksi Kontrol" }
+      ],
+      views: {
+        ingest: {
+          title: "Parsing JSON Otomatis Tanpa Coding",
+          desc: "Cukup kirim JSON standar dari ESP32 atau gateway PLC. MQTify langsung memetakan setiap nilai sensor ke gauge dan grafik hingga 10Hz.",
+          topic: "mqtify/v1/subang-pond-04/telemetry",
+          status: "Terbaca · Stream 10Hz"
+        },
+        alert: {
+          title: "Cold Room 3 · Suhu Melewati Batas",
+          desc: "Aturan server memantau data 24/7. Begitu suhu melewati batas aman, notifikasi darurat langsung berbunyi meski layar HP terkunci.",
+          threshold: "Batas: -2.0°C",
+          badge: "KRITIS",
+          alertTitle: "Suhu Ruang Pendingin Naik",
+          originator: "Sumber: Cold Room 3",
+          status: "Aktif · Terkirim ke 3 Operator"
+        },
+        action: {
+          title: "Tindakan Jarak Jauh yang Aman",
+          desc: "Ambil tindakan detik itu juga dari mana saja. Gunakan kontrol geser (slide-to-confirm) untuk menyalakan kompresor cadangan atau kincir tanpa takut salah pencet.",
+          cmdTopic: "pabrik/coldroom_03/cmd",
+          cmdPayload: '{"backup_compressor": "ON"}',
+          sliderText: "Geser untuk nyalakan Kompresor Cadangan",
+          ackText: "Respons perangkat diterima (48ms)"
+        }
+      }
+    },
+    positioning: {
+      eyebrow: "Kenapa Pilih MQTify?",
+      title: "Jalan Tengah Antara Platform Server Berat & Aplikasi IoT Mahal",
+      subtitle:
+        "Anda tidak harus paham infrastruktur server Linux hanya untuk memantau sensor—dan tidak perlu bayar mahal saat jumlah alat mulai bertambah.",
+      cards: [
+        {
+          id: "enterprise",
+          tag: "Server Berat (Self-Hosted)",
+          icon: "dns",
+          highlighted: false,
+          title: "Platform Enterprise",
+          description:
+            "Sangat lengkap untuk tim IT besar, tapi terlalu rumit jika Anda cuma ingin alat segera jalan di lapangan.",
+          points: [
+            "Butuh PC/server khusus & perawatan database sendiri",
+            "Kurva belajar infrastruktur IT & Docker cukup tinggi",
+            "Terlalu berat untuk proyek lapangan skala kecil-menengah"
+          ]
+        },
+        {
+          id: "mqtify",
+          tag: "Posisi Paling Pas",
+          icon: "bolt",
+          highlighted: true,
+          title: "MQTify (Simpel, Andal & Terjangkau)",
+          description:
+            "Dirancang khusus untuk engineer, panel maker, petambak, dan maker yang butuh keandalan tanpa pusing urusan server.",
+          points: [
+            "Tanpa instalasi server—atau sambung ke broker MQTT Anda",
+            "Fitur lapangan lengkap: alarm 24/7 & slide-to-confirm",
+            "Harga jauh lebih bersahabat untuk skala 1 sampai 75+ alat"
+          ]
+        },
+        {
+          id: "consumer",
+          tag: "Builder Berbayar",
+          icon: "widgets",
+          highlighted: false,
+          title: "Aplikasi IoT Umum",
+          description:
+            "Cepat untuk coba-coba awal, tapi sering terkendala biaya langganan dan keterikatan library saat mulai komersial.",
+          points: [
+            "Terikat library khusus & sulit pindah platform",
+            "Biaya langganan cepat melonjak saat tambah perangkat",
+            "Kurang fleksibel untuk standar MQTT & gateway PLC"
+          ]
+        }
+      ]
+    }
+  },
   features: {
-    eyebrow: "Solusi Lapangan",
-    title: "Mengatasi Masalah Klasik Monitoring IoT di Lapangan",
+    eyebrow: "Spesifikasi Operasional",
+    title: "Dirancang untuk Telemetri 24/7 & Perangkat Lapangan",
     subtitle:
       "Aplikasi gratisan biasanya cuma jalan kalau layar HP nyala. MQTify dibangun khusus untuk operasional 24 jam non-stop.",
     coreCards: [
       {
         id: "alarms",
         icon: "notifications_active",
-        title: "Alarm Tetap Nyala 24/7",
+        title: "Push OS Persisten via FCM/APNs",
         description:
-          "Notifikasi bahaya langsung masuk ke HP walau aplikasi sedang ditutup atau layar terkunci. Begitu sensor melewati batas aman, alarm langsung bunyi detik itu juga."
+          "Membunyikan alarm di HP operator meski dalam mode hemat baterai saat oksigen terlarut turun di bawah 4.0 mg/L."
       },
       {
         id: "slide-confirm",
         icon: "swipe_right",
-        title: "Kontrol Geser Anti-Salah Pencet",
+        title: "Aktuasi Dua Tahap (500ms Debounce)",
         description:
-          "Salah pencet tombol relay bisa bikin mesin atau aerator mati mendadak. MQTify menggunakan slide-to-confirm dan PIN khusus agar perintah penting tetap aman."
+          "Kontrol geser slide-to-confirm dengan debounce 500ms mencegah salah tekan pada kontaktor pompa 3-fasa."
       },
       {
         id: "stream",
         icon: "speed",
-        title: "Streaming Cepat & Ringan (10Hz)",
+        title: "Rendering Canvas Bebas Lag (10Hz)",
         description:
-          "Data sensor masuk berkali-kali per detik tanpa bikin HP nge-lag atau force close. Grafik dan gauge tetap bergerak mulus berkat pengelolaan memori yang rapi."
+          "Menangani burst 10 pembaruan/detik di HP Android RAM 4GB tanpa memory leak."
       }
     ],
     comparison: {
@@ -348,8 +519,8 @@ export default {
       },
       {
         id: "broker-only",
-        name: "Hanya Broker Cloud",
-        description: "Butuh pipa broker MQTT TLS aman dan terkelola tanpa perlu menggunakan dashboard visual kami.",
+        name: "Broker Cloud",
+        description: "Butuh Broker MQTT TLS aman dan terkelola tanpa perlu menggunakan dashboard visual kami.",
         monthlyPrice: "Rp 49.000",
         yearlyPrice: "Rp 490.000",
         limits: "Hingga 50 koneksi aktif · Jaminan Uptime 99.9%",

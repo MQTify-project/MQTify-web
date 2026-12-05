@@ -1,5 +1,6 @@
 export default {
   nav: {
+    architecture: "Architecture",
     features: "Features",
     useCases: "Use Cases",
     scenarios: "Case Studies",
@@ -37,32 +38,202 @@ export default {
       actuatorState: "ACTIVE"
     }
   },
+  architecture: {
+    eyebrow: "How MQTify Fits In",
+    title: "The Practical Bridge Between Your Hardware and Your Phone",
+    subtitle:
+      "Connect standard MQTT hardware directly to MQTify—no dedicated server installation, Docker maintenance, or custom mobile app coding required.",
+    flows: {
+      telemetry: "MQTT Telemetry",
+      commands: "MQTT Commands",
+      alerts: "Live Views & 24/7 Alerts",
+      actions: "Operator Actions"
+    },
+    protocols: ["MQTT", "Modbus Gateway", "PLC", "ESP32", "LoRaWAN"],
+    layers: {
+      hardware: {
+        title: "Your Field Hardware",
+        items: [
+          {
+            icon: "memory",
+            title: "Microcontrollers & Sensors",
+            desc: "ESP32, Arduino, and Raspberry Pi publishing JSON over MQTT."
+          },
+          {
+            icon: "router",
+            title: "Industrial Gateways",
+            desc: "Modbus RS485, PLC, or LoRaWAN gateways bridged to MQTT."
+          },
+          {
+            icon: "settings_remote",
+            title: "Relays & Actuators",
+            desc: "Pumps, pond aerators, valves, and motor control panels."
+          }
+        ]
+      },
+      platform: {
+        title: "MQTify Platform",
+        subtitle: "Your ready-to-use MQTT broker, rules engine & mobile UI",
+        badge: "Zero Server Setup",
+        footerNote: "Works with your own broker (BYOB) or MQTify Managed Cloud",
+        pillars: [
+          {
+            icon: "hub",
+            title: "Connect",
+            points: ["Managed TLS Broker", "Bring Your Own Broker", "Standard MQTT JSON"]
+          },
+          {
+            icon: "monitoring",
+            title: "Monitor",
+            points: ["10Hz Live Stream", "Field Gauges & Radar", "365-Day History"]
+          },
+          {
+            icon: "notifications_active",
+            title: "Alert",
+            points: ["24/7 Cloud Rules", "Push Notifications", "Depletion Forecast"]
+          },
+          {
+            icon: "swipe_right",
+            title: "Control",
+            points: ["Slide-to-Confirm", "PIN Protection", "Instant Relays"]
+          }
+        ]
+      },
+      users: {
+        title: "Your Team & Clients",
+        items: [
+          {
+            icon: "engineering",
+            title: "Field Operators",
+            desc: "Receive 24/7 alarms and toggle pumps safely from their phones."
+          },
+          {
+            icon: "storefront",
+            title: "Integrators & Clients",
+            desc: "Deliver branded white-label dashboards without a dev team."
+          },
+          {
+            icon: "school",
+            title: "Makers & Researchers",
+            desc: "Demo clean 10Hz live telemetry straight from the lab bench."
+          }
+        ],
+        footer: "Ready on Android & Web—no frontend code to maintain."
+      }
+    },
+    insight: {
+      eyebrow: "Telemetry Pipeline & Rules",
+      title: "From Raw MQTT Payloads to Actionable Field Decisions",
+      subtitle:
+        "Don't just stare at scrolling JSON logs. MQTify parses incoming telemetry, flags real anomalies against your thresholds, and triggers instant alerts on your phone.",
+      tabs: [
+        { id: "ingest", icon: "data_object", label: "1. Ingest" },
+        { id: "alert", icon: "warning", label: "2. Alert" },
+        { id: "action", icon: "touch_app", label: "3. Action" }
+      ],
+      views: {
+        ingest: {
+          title: "Zero-Code JSON Parsing",
+          desc: "Publish standard JSON from any ESP32 or PLC gateway. MQTify automatically maps keys to live gauges and time-series charts at up to 10Hz.",
+          topic: "mqtify/v1/subang-pond-04/telemetry",
+          status: "Parsed · 10Hz Stream"
+        },
+        alert: {
+          title: "Cold Room 3 · Temp Breach",
+          desc: "Server-side rules watch your telemetry 24/7. The moment a reading crosses your safe limit, a critical push alert fires—even when your phone is locked.",
+          threshold: "Limit: -2.0°C",
+          badge: "CRITICAL",
+          alertTitle: "Temperature Above Threshold",
+          originator: "Originator: Cold Room 3",
+          status: "Active · Push Sent to 3 Operators"
+        },
+        action: {
+          title: "Safe Remote Intervention",
+          desc: "Respond immediately from anywhere. Use slide-to-confirm switches and PIN locks to activate backup compressors or pond aerators without accidental taps.",
+          cmdTopic: "plant/coldroom_03/cmd",
+          cmdPayload: '{"backup_compressor": "ON"}',
+          sliderText: "Slide to activate Backup Compressor",
+          ackText: "ACK received in 48ms"
+        }
+      }
+    },
+    positioning: {
+      eyebrow: "Why MQTify?",
+      title: "The Sweet Spot Between Heavy Enterprise Platforms and Consumer IoT Apps",
+      subtitle:
+        "You shouldn't have to manage a Linux server just to monitor sensors—or overpay for restrictive hobby apps when scaling.",
+      cards: [
+        {
+          id: "enterprise",
+          tag: "Heavy Self-Hosted",
+          icon: "dns",
+          highlighted: false,
+          title: "Enterprise Platforms",
+          description:
+            "Powerful for large IT departments, but overkill when you just want to get field devices online fast.",
+          points: [
+            "Needs a dedicated server/VPS & database tuning",
+            "Steep IT infrastructure & DevOps learning curve",
+            "Over-engineered for small-to-mid field deployments"
+          ]
+        },
+        {
+          id: "mqtify",
+          tag: "The Sweet Spot",
+          icon: "bolt",
+          highlighted: true,
+          title: "MQTify (Simple, Field-Ready & Affordable)",
+          description:
+            "Built for engineers, panel builders, farmers, and makers who want industrial reliability without server headaches.",
+          points: [
+            "Zero server setup—or plug into your existing MQTT broker",
+            "Industrial safeguards: 24/7 alarms & slide-to-confirm",
+            "Simple pricing that scales fairly from 1 to 75+ devices"
+          ]
+        },
+        {
+          id: "consumer",
+          tag: "Hobbyist Builders",
+          icon: "widgets",
+          highlighted: false,
+          title: "Consumer IoT Apps",
+          description:
+            "Quick for a first LED blink, but restrictive and expensive once you deploy real commercial hardware.",
+          points: [
+            "Proprietary libraries & vendor lock-in",
+            "Higher subscription costs as device counts grow",
+            "Less suited for open MQTT & industrial PLC gateways"
+          ]
+        }
+      ]
+    }
+  },
   features: {
-    eyebrow: "Field-Tested Features",
-    title: "Solving Practical Headaches of IoT Monitoring",
+    eyebrow: "Operational Specs",
+    title: "Built for 24/7 Field Telemetry & Budget Hardware",
     subtitle:
       "Standard client apps stop working when your phone screen turns off. MQTify is architected for continuous 24/7 field operations.",
     coreCards: [
       {
         id: "alarms",
         icon: "notifications_active",
-        title: "24/7 Background Alarms",
+        title: "Persistent OS Push via FCM/APNs",
         description:
-          "Push notifications alert your phone immediately even when the app is closed or locked. The moment sensor telemetry breaches threshold limits, you get notified on site."
+          "Wakes up operators even in deep battery-saver mode when Dissolved Oxygen drops below 4.0 mg/L."
       },
       {
         id: "slide-confirm",
         icon: "swipe_right",
-        title: "Accidental Tap Protection",
+        title: "Two-Stage Actuation",
         description:
-          "Accidental screen taps can shut down critical conveyor motors or pond aerators. MQTify uses slide-to-confirm triggers and PIN lockouts to protect commands."
+          "Slide-to-confirm triggers with 500ms debounce to prevent pocket misfires on 3-phase pump contactors."
       },
       {
         id: "stream",
         icon: "speed",
-        title: "Smooth 10Hz Streaming",
+        title: "Zero-Jitter Canvas Rendering",
         description:
-          "High-frequency sensor updates stream smoothly without causing chart lag or crashing mobile browsers. Numeric readouts and gauges stay snappy."
+          "Handles 10 updates/sec bursts on budget 4GB Android phones without memory leaks."
       }
     ],
     comparison: {

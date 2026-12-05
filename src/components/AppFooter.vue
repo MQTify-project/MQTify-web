@@ -24,6 +24,7 @@ const currentYear = new Date().getFullYear();
 
       <div class="flex flex-col sm:flex-row sm:items-center gap-space-md sm:gap-space-lg">
         <nav class="flex flex-wrap gap-space-md font-label-md text-label-md text-on-surface-variant">
+          <a href="#architecture" class="hover:text-primary transition-colors">{{ t.nav.architecture }}</a>
           <a href="#features" class="hover:text-primary transition-colors">{{ t.nav.features }}</a>
           <a href="#use-cases" class="hover:text-primary transition-colors">{{ t.nav.useCases }}</a>
           <a href="#scenarios" class="hover:text-primary transition-colors">{{ t.nav.scenarios }}</a>

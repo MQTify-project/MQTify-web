@@ -3,11 +3,21 @@
 @tailwind utilities;
 
 @layer base {
-  html, body { margin: 0; padding: 0; }
-  body { overscroll-behavior: none; }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
 }
 
-::-webkit-scrollbar { display: none; }
+::-webkit-scrollbar {
+  display: none;
+}
 
 :root {
   --color-on-secondary: 15 23 42;
@@ -64,12 +74,16 @@
 [data-theme="dark"] {
   /* Text & Labels */
   --color-on-secondary: 241 245 249;
-  --color-on-primary-fixed-variant: 52 211 153; /* Soft Emerald */
+  --color-on-primary-fixed-variant: 52 211 153;
+  /* Soft Emerald */
   --color-on-secondary-container: 241 245 249;
-  --color-on-primary-container: 6 22 15;        /* Deep contrast text inside buttons */
+  --color-on-primary-container: 6 22 15;
+  /* Deep contrast text inside buttons */
   --color-on-primary: 6 22 15;
-  --color-on-surface: 248 250 252;             /* Crisp Slate 50 text */
-  --color-on-surface-variant: 148 163 184;     /* Neutral Slate 400 for secondary text */
+  --color-on-surface: 248 250 252;
+  /* Crisp Slate 50 text */
+  --color-on-surface-variant: 148 163 184;
+  /* Neutral Slate 400 for secondary text */
   --color-on-background: 248 250 252;
   --color-on-tertiary: 6 22 15;
   --color-on-tertiary-fixed: 241 245 249;
@@ -80,11 +94,13 @@
   --color-on-primary-fixed: 52 211 153;
 
   /* Canvas & Neutral Surfaces (Clean Obsidian / Neutral Graphite - NO muddy swamp tint) */
-  --color-background: 13 17 23;                /* #0d1117 - Pure technical dark */
+  --color-background: 13 17 23;
+  /* #0d1117 - Pure technical dark */
   --color-surface: 13 17 23;
   --color-surface-dim: 13 17 23;
   --color-surface-bright: 22 27 34;
-  --color-surface-container-lowest: 22 27 34;  /* #161b22 - Crisp elevated card surface */
+  --color-surface-container-lowest: 22 27 34;
+  /* #161b22 - Crisp elevated card surface */
   --color-surface-container-low: 28 33 40;
   --color-surface-container: 33 39 48;
   --color-surface-container-high: 40 46 56;
@@ -92,9 +108,12 @@
   --color-surface-variant: 33 39 48;
 
   /* Refined Mint / Emerald Accent (Punchy without blinding glare) */
-  --color-primary: 52 211 153;                 /* #34d399 - Emerald 400 for badges & icons */
-  --color-primary-container: 16 185 129;       /* #10b981 - Emerald 500 for primary buttons */
-  --color-primary-fixed: 16 44 32;             /* Subtle dark emerald tint for badge backgrounds */
+  --color-primary: 52 211 153;
+  /* #34d399 - Emerald 400 for badges & icons */
+  --color-primary-container: 16 185 129;
+  /* #10b981 - Emerald 500 for primary buttons */
+  --color-primary-fixed: 16 44 32;
+  /* Subtle dark emerald tint for badge backgrounds */
   --color-primary-fixed-dim: 16 185 129;
   --color-inverse-primary: 16 185 129;
   --color-surface-tint: 52 211 153;
@@ -110,7 +129,7 @@
   --color-tertiary-fixed-dim: 52 211 153;
 
   /* Clean Borders */
-  --color-outline: 51 65 85;                  
+  --color-outline: 51 65 85;
   --color-outline-variant: 39 48 60;
 
   /* Errors */
@@ -128,16 +147,45 @@
   --focus: #10b981;
 }
 
-section[id], #video-preview {
+section[id],
+#video-preview {
   scroll-margin-top: 5rem;
 }
 
-#hero { background-image: linear-gradient(var(--section-tint), var(--section-tint)), url("../assets/7.png"); }
-#use-cases { background-image: linear-gradient(var(--section-tint), var(--section-tint)), url("../assets/8.png"); }
-#pricing { background-image: linear-gradient(var(--section-tint), var(--section-tint)), url("../assets/9.png"); }
-#consultation { background-image: linear-gradient(var(--section-tint), var(--section-tint)), url("../assets/10.png"); }
-footer { background-image: linear-gradient(var(--section-tint), var(--section-tint)), url("../assets/11.png"); }
+@keyframes flowForward {
+  from {
+    stroke-dashoffset: 32;
+  }
 
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 
+@keyframes flowReverse {
+  from {
+    stroke-dashoffset: 0;
+  }
 
+  to {
+    stroke-dashoffset: 32;
+  }
+}
 
+.animate-flow-forward {
+  stroke-dasharray: 6 10;
+  animation: flowForward 1.1s linear infinite;
+}
+
+.animate-flow-reverse {
+  stroke-dasharray: 6 10;
+  animation: flowReverse 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-flow-forward,
+  .animate-flow-reverse {
+    animation: none;
+  }
+}

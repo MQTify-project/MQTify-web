@@ -7,7 +7,8 @@ const { t, locale } = useLocale();
 const { selectedPlan, selectedBilling, clearSelection } = usePlanSelection();
 
 const rawPhone = import.meta.env.VITE_WHATSAPP_PHONE || '6281234567890';
-const sanitizedPhone = rawPhone.replace(/\D/g, '');
+const digitsOnly = rawPhone.replace(/\D/g, '');
+const sanitizedPhone = digitsOnly.startsWith('0') ? `62${digitsOnly.slice(1)}` : digitsOnly;
 
 const whatsappHref = computed(() => {
   let messageText = '';
@@ -38,7 +39,7 @@ const whatsappHref = computed(() => {
     <div class="max-w-4xl mx-auto">
       <div
         :class="[
-          'relative rounded-3xl bg-surface-container-lowest border shadow-xl p-8 lg:p-12 text-center space-y-space-md overflow-hidden transition-all duration-300',
+          'relative rounded-xl bg-surface-container-lowest border shadow-xl p-8 lg:p-12 text-center space-y-space-md overflow-hidden transition-all duration-300',
           selectedPlan ? 'border-primary-container ring-2 ring-primary-container/30' : 'border-outline-variant/30'
         ]"
       >
