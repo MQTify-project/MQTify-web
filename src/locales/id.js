@@ -1,10 +1,9 @@
 export default {
   nav: {
-    architecture: "Arsitektur",
-    features: "Fitur",
-    useCases: "Penerapan",
-    scenarios: "Studi Kasus",
-    pricing: "Pilihan Paket",
+    products: "Produk",
+    solutions: "Solusi",
+    pricing: "Harga",
+    about: "Tentang",
     cta: "Tanya Tim Teknis"
   },
   hero: {
@@ -139,20 +138,20 @@ export default {
           status: "Terbaca · Stream 10Hz"
         },
         alert: {
-          title: "Cold Room 3 · Suhu Melewati Batas",
-          desc: "Aturan server memantau data 24/7. Begitu suhu melewati batas aman, notifikasi darurat langsung berbunyi meski layar HP terkunci.",
-          threshold: "Batas: -2.0°C",
+          title: "Tambak Subang 04 · Oksigen Rendah",
+          desc: "Aturan server memantau data 24/7. Begitu kadar oksigen terlarut (DO) turun di bawah batas aman, notifikasi darurat langsung berbunyi meski layar HP terkunci.",
+          threshold: "Min: 4.0 mg/L",
           badge: "KRITIS",
-          alertTitle: "Suhu Ruang Pendingin Naik",
-          originator: "Sumber: Cold Room 3",
+          alertTitle: "Oksigen Terlarut Di Bawah 4.0 mg/L",
+          originator: "Sumber: Tambak Subang 04",
           status: "Aktif · Terkirim ke 3 Operator"
         },
         action: {
           title: "Tindakan Jarak Jauh yang Aman",
-          desc: "Ambil tindakan detik itu juga dari mana saja. Gunakan kontrol geser (slide-to-confirm) untuk menyalakan kompresor cadangan atau kincir tanpa takut salah pencet.",
-          cmdTopic: "pabrik/coldroom_03/cmd",
-          cmdPayload: '{"backup_compressor": "ON"}',
-          sliderText: "Geser untuk nyalakan Kompresor Cadangan",
+          desc: "Ambil tindakan detik itu juga dari mana saja. Gunakan kontrol geser (slide-to-confirm) untuk menyalakan kincir tambak atau pompa tanpa takut salah pencet.",
+          cmdTopic: "tambak/subang_04/cmd",
+          cmdPayload: '{"aerator_kincir_1": 1}',
+          sliderText: "Geser untuk nyalakan Kincir Tambak 1",
           ackText: "Respons perangkat diterima (48ms)"
         }
       }
@@ -209,31 +208,31 @@ export default {
     }
   },
   features: {
-    eyebrow: "Spesifikasi Operasional",
-    title: "Dirancang untuk Telemetri 24/7 & Perangkat Lapangan",
+    eyebrow: "SOLUSI LAPANGAN",
+    title: "Mengatasi Masalah Klasik Monitoring IoT di Lapangan",
     subtitle:
       "Aplikasi gratisan biasanya cuma jalan kalau layar HP nyala. MQTify dibangun khusus untuk operasional 24 jam non-stop.",
     coreCards: [
       {
         id: "alarms",
         icon: "notifications_active",
-        title: "Push OS Persisten via FCM/APNs",
+        title: "Alarm Tetap Nyala 24/7",
         description:
-          "Membunyikan alarm di HP operator meski dalam mode hemat baterai saat oksigen terlarut turun di bawah 4.0 mg/L."
+          "Notifikasi bahaya langsung masuk ke HP walau aplikasi sedang ditutup atau layar terkunci. Begitu sensor melewati batas aman, alarm langsung bunyi detik itu juga."
       },
       {
         id: "slide-confirm",
         icon: "swipe_right",
-        title: "Aktuasi Dua Tahap (500ms Debounce)",
+        title: "Kontrol Geser Anti-Salah Pencet",
         description:
-          "Kontrol geser slide-to-confirm dengan debounce 500ms mencegah salah tekan pada kontaktor pompa 3-fasa."
+          "Salah pencet tombol relay bisa bikin mesin atau aerator mati mendadak. MQTify menggunakan slide-to-confirm dan PIN khusus agar perintah penting tetap aman."
       },
       {
         id: "stream",
         icon: "speed",
-        title: "Rendering Canvas Bebas Lag (10Hz)",
+        title: "Streaming Cepat & Ringan (10Hz)",
         description:
-          "Menangani burst 10 pembaruan/detik di HP Android RAM 4GB tanpa memory leak."
+          "Data sensor masuk berkali-kali per detik tanpa bikin HP nge-lag atau force close. Grafik dan gauge tetap bergerak mulus berkat pengelolaan memori yang rapi."
       }
     ],
     comparison: {
@@ -241,9 +240,9 @@ export default {
       subtitle:
         "Gunakan mode lokal gratis untuk eksperimen dan uji coba meja kerja. Beralih ke Cloud saat alat mulai dipakai operasional terus-menerus.",
       columns: {
-        feature: "Kebutuhan",
-        local: "Mode Mandiri (BYOB / Lokal)",
-        cloud: "Layanan MQTify Cloud"
+        feature: "KEBUTUHAN",
+        local: "MODE MANDIRI (BYOB / LOKAL)",
+        cloud: "LAYANAN MQTIFY CLOUD"
       },
       rows: [
         {
@@ -309,15 +308,23 @@ export default {
       ]
     }
   },
-  useCases: {
-    eyebrow: "Solusi Nyata di Lapangan",
-    title: "Satu Aplikasi yang Menyesuaikan Skala Proyek Anda",
-    subtitle: "Mulai dari pengerjaan tugas akhir di kampus hingga puluhan titik pemantauan pabrik klien.",
+  solutions: {
+    eyebrow: "Solusi Lapangan",
+    title: "Dirancang Sesuai Kebutuhan Sektor Anda",
+    subtitle: "Mulai dari tambak udang pesisir, integrator panel listrik pabrik, hingga meja riset kampus.",
+    situationLabel: "Kendala di Lapangan",
+    solutionLabel: "Solusi dengan MQTify",
+    benefitLabel: "Manfaat Langsung",
     items: [
       {
-        badge: "B2B, Integrator & Panel Maker",
-        title: "Punya Aplikasi Monitoring Berlogo Sendiri, Tanpa Perlu Bikin Tim Software",
-        description: "Saat merakit panel atau instalasi otomasi pabrik, klien sering minta bisa lihat status mesin dari HP. Lewat opsi white-label MQTify, Anda bisa langsung kasih aplikasi berlogo dan domain perusahaan Anda sendiri tanpa modal server jutaan rupiah.",
+        id: "b2b",
+        badge: "Integrator & Pembuat Panel",
+        tag: "White-Label B2B",
+        title: "Aplikasi Monitoring Berlogo Sendiri, Tanpa Bikin Tim Software",
+        description: "Saat merakit panel atau instalasi otomasi pabrik, klien sering minta bisa lihat status mesin dari HP. Hadirkan aplikasi berlogo dan domain perusahaan Anda sendiri tanpa modal server jutaan rupiah.",
+        situation: "Klien pabrik ingin pantau status MCB dan beban motor lewat HP, tapi tim Anda fokusnya di elektrikal dan tidak punya programmer mobile.",
+        solution: "Cukup pasang gateway Modbus-ke-MQTT di dalam panel. Klien bisa langsung memantau operasional lewat aplikasi berlogo Anda, lengkap dengan proteksi slide-to-confirm.",
+        benefit: "Proyek selesai lebih cepat dan klien puas tanpa Anda perlu keluar modal gaji tim developer baru.",
         features: [
           {
             title: "Brand & Domain Sendiri",
@@ -345,9 +352,14 @@ export default {
         }
       },
       {
-        badge: "Pertanian, Tambak & Perikanan",
+        id: "agri",
+        badge: "Tambak & Pertanian Presisi",
+        tag: "Agrikultur & Akuakultur",
         title: "Pantau Kualitas Air & Stok Tangki Tanpa Capek Ronda Keliling",
-        description: "Kondisi air tambak udang atau kelembaban greenhouse bisa drop sewaktu-waktu di tengah malam. Dengan widget khusus lapangan dan alarm otomatis, masalah bisa diketahui lebih awal sebelum terjadi kematian massal.",
+        description: "Kadar oksigen (DO) tambak udang atau nutrisi greenhouse bisa drop mendadak di tengah malam. Pantau kondisi kolam 24 jam dan terima alarm darurat sebelum terjadi kematian massal.",
+        situation: "Sensor sudah dipasang di kolam, tapi pengelola tetap harus cek manual karena aplikasi biasa tidak membunyikan alarm kalau HP sedang standby.",
+        solution: "Server cloud memantau data 24 jam penuh. Saat kadar oksigen turun, HP pengelola langsung berdering kencang dan memberi tahu sisa pakan yang tersedia.",
+        benefit: "Mencegah gagal panen akibat penurunan oksigen mendadak tanpa harus begadang memandangi layar.",
         features: [
           {
             title: "Peringatan Otomatis Masuk HP",
@@ -367,9 +379,14 @@ export default {
         ]
       },
       {
+        id: "makers",
         badge: "Mahasiswa, Peneliti & Maker",
+        tag: "Riset & Tugas Akhir",
         title: "Fokus Sempurnakan Alat & Sensor, Tampilan Biar MQTify yang Tangani",
-        description: "Mengerjakan tugas akhir atau riset prototipe sering habis waktu cuma gara-gara pusing bikin tampilan aplikasi HP dan backend WebSocket. Hubungkan mikrokontroler Anda ke MQTify dan langsung dapatkan dashboard interaktif.",
+        description: "Riset terhambat jika berminggu-minggu habis hanya untuk coding UI Android dan backend WebSocket. Hubungkan mikrokontroler Anda ke MQTify dan langsung dapatkan dashboard interaktif.",
+        situation: "Berminggu-minggu habis hanya untuk mendesain UI Android dan setting server, padahal fokus utamanya adalah riset hardware dan sensor.",
+        solution: "Kirim data JSON dari ESP32 ke MQTT, susun widget di aplikasi MQTify dalam hitungan menit, dan alat siap didemokan dengan tampilan profesional.",
+        benefit: "Sidang atau presentasi investor jadi lancar dengan UI yang rapi tanpa drama server mendadak mati.",
         features: [
           {
             title: "Bebas Pakai Broker Sendiri (BYOB)",
@@ -387,43 +404,6 @@ export default {
             code: null
           }
         ]
-      }
-    ]
-  },
-  scenarios: {
-    eyebrow: "Studi Kasus Lapangan",
-    title: "Bagaimana MQTify Membantu di Kondisi Nyata",
-    subtitle: "Alur kerja sederhana dari sensor di lapangan sampai muncul rapi di layar HP Anda.",
-    situationLabel: "Kendala di Lapangan",
-    solutionLabel: "Solusi dengan MQTify",
-    benefitLabel: "Manfaat Langsung",
-    items: [
-      {
-        id: "b2b",
-        tag: "Integrator & Panel",
-        icon: "precision_manufacturing",
-        title: "Pembuat Panel & Integrator PLC",
-        situation: "Klien pabrik ingin pantau status MCB dan beban motor lewat HP, tapi tim Anda fokusnya di elektrikal dan tidak punya programmer mobile.",
-        solution: "Cukup pasang gateway Modbus-ke-MQTT di dalam panel. Klien bisa langsung memantau operasional lewat aplikasi berlogo Anda, lengkap dengan proteksi slide-to-confirm.",
-        benefit: "Proyek selesai lebih cepat dan klien puas tanpa Anda perlu keluar modal gaji tim developer baru."
-      },
-      {
-        id: "agri",
-        tag: "Tambak & Kebun",
-        icon: "water_drop",
-        title: "Tambak Udang & Greenhouse",
-        situation: "Sensor sudah dipasang di kolam, tapi pengelola tetap harus cek manual karena aplikasi biasa tidak membunyikan alarm kalau HP sedang standby.",
-        solution: "Server cloud memantau data 24 jam penuh. Saat kadar oksigen turun, HP pengelola langsung berdering kencang dan memberi tahu sisa pakan yang tersedia.",
-        benefit: "Mencegah gagal panen akibat penurunan oksigen mendadak tanpa harus begadang memandangi layar."
-      },
-      {
-        id: "makers",
-        tag: "Riset & Tugas Akhir",
-        icon: "memory",
-        title: "Tugas Akhir & Startup IoT",
-        situation: "Berminggu-minggu habis hanya untuk mendesain UI Android dan setting server, padahal fokus utamanya adalah riset hardware dan sensor.",
-        solution: "Kirim data JSON dari ESP32 ke MQTT, susun widget di aplikasi MQTify dalam hitungan menit, dan alat siap didemokan dengan tampilan profesional.",
-        benefit: "Sidang atau presentasi investor jadi lancar dengan UI yang rapi tanpa drama server mendadak mati."
       }
     ]
   },

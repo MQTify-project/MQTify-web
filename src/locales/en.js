@@ -1,10 +1,9 @@
 export default {
   nav: {
-    architecture: "Architecture",
-    features: "Features",
-    useCases: "Use Cases",
-    scenarios: "Case Studies",
+    products: "Products",
+    solutions: "Solutions",
     pricing: "Pricing",
+    about: "About",
     cta: "Technical Chat"
   },
   hero: {
@@ -139,20 +138,20 @@ export default {
           status: "Parsed · 10Hz Stream"
         },
         alert: {
-          title: "Cold Room 3 · Temp Breach",
-          desc: "Server-side rules watch your telemetry 24/7. The moment a reading crosses your safe limit, a critical push alert fires—even when your phone is locked.",
-          threshold: "Limit: -2.0°C",
+          title: "Pond Subang 04 · Low DO Alert",
+          desc: "Server-side rules watch your telemetry 24/7. The moment Dissolved Oxygen drops below your safe limit, a critical push alert fires—even when your phone is locked.",
+          threshold: "Min: 4.0 mg/L",
           badge: "CRITICAL",
-          alertTitle: "Temperature Above Threshold",
-          originator: "Originator: Cold Room 3",
+          alertTitle: "Dissolved Oxygen Below 4.0 mg/L",
+          originator: "Originator: Pond Subang 04",
           status: "Active · Push Sent to 3 Operators"
         },
         action: {
           title: "Safe Remote Intervention",
-          desc: "Respond immediately from anywhere. Use slide-to-confirm switches and PIN locks to activate backup compressors or pond aerators without accidental taps.",
-          cmdTopic: "plant/coldroom_03/cmd",
-          cmdPayload: '{"backup_compressor": "ON"}',
-          sliderText: "Slide to activate Backup Compressor",
+          desc: "Respond immediately from anywhere. Use slide-to-confirm switches and PIN locks to activate pond aerators or backup pumps without accidental taps.",
+          cmdTopic: "tambak/subang_04/cmd",
+          cmdPayload: '{"aerator_kincir_1": 1}',
+          sliderText: "Slide to activate Pond Aerator 1",
           ackText: "ACK received in 48ms"
         }
       }
@@ -209,31 +208,31 @@ export default {
     }
   },
   features: {
-    eyebrow: "Operational Specs",
-    title: "Built for 24/7 Field Telemetry & Budget Hardware",
+    eyebrow: "FIELD-TESTED FEATURES",
+    title: "Solving Practical Headaches of IoT Monitoring",
     subtitle:
       "Standard client apps stop working when your phone screen turns off. MQTify is architected for continuous 24/7 field operations.",
     coreCards: [
       {
         id: "alarms",
         icon: "notifications_active",
-        title: "Persistent OS Push via FCM/APNs",
+        title: "24/7 Background Alarms",
         description:
-          "Wakes up operators even in deep battery-saver mode when Dissolved Oxygen drops below 4.0 mg/L."
+          "Push notifications alert your phone immediately even when the app is closed or locked. The moment sensor telemetry breaches threshold limits, you get notified on site."
       },
       {
         id: "slide-confirm",
         icon: "swipe_right",
-        title: "Two-Stage Actuation",
+        title: "Accidental Tap Protection",
         description:
-          "Slide-to-confirm triggers with 500ms debounce to prevent pocket misfires on 3-phase pump contactors."
+          "Accidental screen taps can shut down critical conveyor motors or pond aerators. MQTify uses slide-to-confirm triggers and PIN lockouts to protect commands."
       },
       {
         id: "stream",
         icon: "speed",
-        title: "Zero-Jitter Canvas Rendering",
+        title: "Smooth 10Hz Streaming",
         description:
-          "Handles 10 updates/sec bursts on budget 4GB Android phones without memory leaks."
+          "High-frequency sensor updates stream smoothly without causing chart lag or crashing mobile browsers. Numeric readouts and gauges stay snappy."
       }
     ],
     comparison: {
@@ -241,9 +240,9 @@ export default {
       subtitle:
         "Use free local mode for lab prototyping and bench checks. Upgrade to Cloud when devices operate around the clock.",
       columns: {
-        feature: "Requirement",
-        local: "Local Client Mode (BYOB)",
-        cloud: "MQTify Cloud Service"
+        feature: "REQUIREMENT",
+        local: "LOCAL CLIENT MODE (BYOB)",
+        cloud: "MQTIFY CLOUD SERVICE"
       },
       rows: [
         {
@@ -309,15 +308,23 @@ export default {
       ]
     }
   },
-  useCases: {
-    eyebrow: "Field Applications",
-    title: "One Platform That Scales With Your Fleet",
-    subtitle: "From building single prototype devices to managing dozens of active client factory sites.",
+  solutions: {
+    eyebrow: "Field Solutions",
+    title: "Tailored for the Demands of Your Sector",
+    subtitle: "From rural aquaculture ponds and industrial control panels to university engineering benches.",
+    situationLabel: "Field Challenge",
+    solutionLabel: "MQTify Workflow",
+    benefitLabel: "Direct ROI",
     items: [
       {
-        badge: "B2B, Integrators & Panel Builders",
-        title: "Deliver Branded Monitoring Portals Without Hiring a Mobile Dev Team",
-        description: "When integrating factory automation or assembling control panels, clients demand mobile access. With MQTify white-labeling, deliver an app under your company brand without building backend servers from scratch.",
+        id: "b2b",
+        badge: "Integrators & Panel Builders",
+        tag: "B2B White-Label",
+        title: "Branded Monitoring Portals Without Hiring a Mobile Dev Team",
+        description: "When integrating factory automation or assembling control panels, clients demand phone access. Deliver an app under your brand name without writing server code from scratch.",
+        situation: "Factory clients request phone monitoring for power meters and breakers, but your team specializes in electrical and PLC hardware rather than app development.",
+        solution: "Install an industrial Modbus-to-MQTT gateway inside the panel. Clients monitor machines via a branded app equipped with slide-to-confirm protection.",
+        benefit: "Deliver a polished digital interface to clients with zero dedicated app developers.",
         features: [
           {
             title: "Your Brand and Domain",
@@ -345,9 +352,14 @@ export default {
         }
       },
       {
-        badge: "Agriculture & Aquaculture",
-        title: "Monitor Water Quality & Tank Levels Without Constant Manual Rounds",
-        description: "Pond water parameters or silo levels can drop without warning in the middle of the night. With specialized field widgets and automated alerts, spot issues early and take corrective action remotely.",
+        id: "agri",
+        badge: "Aquaculture & Agriculture",
+        tag: "Precision Farming",
+        title: "Protect Water Quality & Silo Stock Without Midnight Rounds",
+        description: "Dissolved oxygen (DO) or greenhouse climate parameters can collapse within an hour. Monitor vital signs 24/7 and receive wake-up alerts before livestock or crops are lost.",
+        situation: "Sensors are installed in the ponds, but operators still perform manual night checks because standard apps drop connections and fail to sound alarms when phones are locked.",
+        solution: "The cloud server evaluates telemetry 24/7. When DO drops below safe thresholds, operators' phones ring with loud alarms while estimating silo feed runway.",
+        benefit: "Prevent catastrophic die-offs and reduce nighttime labor with reliable automated supervision.",
         features: [
           {
             title: "Instant Push Notifications",
@@ -367,9 +379,14 @@ export default {
         ]
       },
       {
-        badge: "Students, Labs & Hardware Makers",
-        title: "Focus on Perfecting Hardware & Sensors—Let MQTify Handle the UI",
-        description: "Engineering research slows down when weeks are wasted building throwaway Android apps and WebSocket backends. Connect your microcontrollers to MQTify for immediate visual telemetry.",
+        id: "makers",
+        badge: "Students, Labs & Makers",
+        tag: "Prototyping & R&D",
+        title: "Focus on Perfecting Hardware—Let MQTify Handle the UI",
+        description: "Research stalls when weeks are wasted building throwaway Android apps and custom WebSocket servers. Connect your microcontrollers to MQTify for immediate visual telemetry.",
+        situation: "Valuable engineering weeks are lost designing mobile UIs and configuring cloud VPS instances instead of tuning sensor accuracy and firmware.",
+        solution: "Stream JSON from an ESP32 to MQTT, arrange widgets in the MQTify app within minutes, and test devices reliably.",
+        benefit: "Deliver smooth project presentations and defenses with professional dashboards and zero server maintenance.",
         features: [
           {
             title: "Bring Your Own Broker (BYOB)",
@@ -387,43 +404,6 @@ export default {
             code: null
           }
         ]
-      }
-    ]
-  },
-  scenarios: {
-    eyebrow: "Case Studies",
-    title: "How MQTify Works in Real Field Workflows",
-    subtitle: "A straightforward path from sensor hardware to a clean monitoring screen on your phone.",
-    situationLabel: "Field Challenge",
-    solutionLabel: "Workflow with MQTify",
-    benefitLabel: "Direct Benefit",
-    items: [
-      {
-        id: "b2b",
-        tag: "Integrator & Panel",
-        icon: "precision_manufacturing",
-        title: "Panel Builders & PLC Integrators",
-        situation: "Factory clients request phone monitoring for power meters and breakers, but your team specializes in electrical and PLC hardware rather than app development.",
-        solution: "Install a Modbus-to-MQTT gateway inside the panel. Clients monitor machines via a branded app equipped with slide-to-confirm protection.",
-        benefit: "Deliver a polished digital interface to clients without hiring software developers."
-      },
-      {
-        id: "agri",
-        tag: "Aquaculture & Farm",
-        icon: "water_drop",
-        title: "Shrimp Ponds & Greenhouses",
-        situation: "Sensors are installed in the ponds, but operators still perform manual night checks because standard apps do not fire alarms when phones are locked.",
-        solution: "The cloud server monitors streams 24/7. When dissolved oxygen drops, operators' phones ring with loud alarms while estimating silo feed runway.",
-        benefit: "Prevent harvest losses from sudden oxygen drops without needing around-the-clock screen monitoring."
-      },
-      {
-        id: "makers",
-        tag: "Research & Prototyping",
-        icon: "memory",
-        title: "Thesis Projects & IoT Startups",
-        situation: "Valuable development weeks are lost designing mobile UIs and configuring servers instead of tuning sensor accuracy and firmware.",
-        solution: "Stream JSON from an ESP32 to MQTT, arrange widgets in the MQTify app within minutes, and demonstrate devices reliably.",
-        benefit: "Deliver smooth project presentations and defenses with professional dashboards and zero server maintenance."
       }
     ]
   },

@@ -57,31 +57,31 @@ const ingestIndex = ref(0);
 const ingestPulse = ref(false);
 const currentIngest = computed(() => ingestFrames[ingestIndex.value]);
 
-// 2. ALERT: Animated bar chart frames (bars move up/down, last bar breaches threshold)
+// 2. ALERT: Animated bar chart frames (DO levels dropping below 4.0 mg/L threshold)
 const alertFrames = [
   [
-    { time: "08:36", value: "-4.2°C", height: "26%", critical: false },
-    { time: "08:37", value: "-3.8°C", height: "36%", critical: false },
-    { time: "08:38", value: "-4.0°C", height: "30%", critical: false },
-    { time: "08:39", value: "-3.1°C", height: "48%", critical: false },
-    { time: "08:40", value: "-2.4°C", height: "58%", critical: false },
-    { time: "08:41", value: "+1.4°C", height: "88%", critical: true },
+    { time: "02:10", value: "5.2", height: "78%", critical: false },
+    { time: "02:11", value: "4.9", height: "70%", critical: false },
+    { time: "02:12", value: "4.6", height: "62%", critical: false },
+    { time: "02:13", value: "4.3", height: "54%", critical: false },
+    { time: "02:14", value: "4.1", height: "46%", critical: false },
+    { time: "02:15", value: "3.6", height: "32%", critical: true },
   ],
   [
-    { time: "08:36", value: "-4.0°C", height: "30%", critical: false },
-    { time: "08:37", value: "-3.5°C", height: "42%", critical: false },
-    { time: "08:38", value: "-3.9°C", height: "34%", critical: false },
-    { time: "08:39", value: "-2.8°C", height: "54%", critical: false },
-    { time: "08:40", value: "-2.2°C", height: "62%", critical: false },
-    { time: "08:41", value: "+1.8°C", height: "94%", critical: true },
+    { time: "02:10", value: "5.1", height: "76%", critical: false },
+    { time: "02:11", value: "4.8", height: "68%", critical: false },
+    { time: "02:12", value: "4.5", height: "60%", critical: false },
+    { time: "02:13", value: "4.2", height: "50%", critical: false },
+    { time: "02:14", value: "4.0", height: "42%", critical: false },
+    { time: "02:15", value: "3.4", height: "26%", critical: true },
   ],
   [
-    { time: "08:36", value: "-4.3°C", height: "24%", critical: false },
-    { time: "08:37", value: "-3.9°C", height: "34%", critical: false },
-    { time: "08:38", value: "-3.6°C", height: "40%", critical: false },
-    { time: "08:39", value: "-3.0°C", height: "50%", critical: false },
-    { time: "08:40", value: "-2.5°C", height: "56%", critical: false },
-    { time: "08:41", value: "+1.1°C", height: "82%", critical: true },
+    { time: "02:10", value: "5.3", height: "80%", critical: false },
+    { time: "02:11", value: "5.0", height: "72%", critical: false },
+    { time: "02:12", value: "4.7", height: "64%", critical: false },
+    { time: "02:13", value: "4.4", height: "56%", critical: false },
+    { time: "02:14", value: "4.1", height: "46%", critical: false },
+    { time: "02:15", value: "3.7", height: "34%", critical: true },
   ],
 ];
 const alertFrameIndex = ref(0);
@@ -705,7 +705,7 @@ onUnmounted(() => {
                 class="flex items-center justify-between text-xs border-b border-outline-variant/20 pb-2.5 shrink-0">
                 <span
                   class="font-mono text-[11px] text-on-surface font-semibold truncate">
-                  plant/coldroom_03/alarms
+                  tambak/subang_04/alarms
                 </span>
                 <span
                   class="font-mono text-[10px] px-2 py-0.5 rounded bg-error/15 text-error font-bold border border-error/25 shrink-0">
@@ -763,7 +763,7 @@ onUnmounted(() => {
                       </span>
                       <span
                         class="font-mono text-[10px] text-on-surface-variant shrink-0"
-                        >08:41:00</span
+                        >02:15:00</span
                       >
                     </div>
                     <p
@@ -785,7 +785,7 @@ onUnmounted(() => {
               <!-- Bottom Telemetry Strip -->
               <div
                 class="text-[11px] font-mono text-on-surface-variant/80 flex items-center justify-between border-t border-outline-variant/20 pt-2 shrink-0">
-                <span>Rule: temp_c &gt; -2.0 for 60s</span>
+                <span>Rule: do_mg_l &lt; 4.0 for 60s</span>
                 <span class="text-error font-semibold">Alarm Dispatched</span>
               </div>
             </template>
@@ -815,7 +815,7 @@ onUnmounted(() => {
                       >Remote Actuator Control</span
                     >
                     <span class="text-[10px] text-primary font-semibold"
-                      >Compressor Relay #2</span
+                      >Aerator Relay #1</span
                     >
                   </div>
 

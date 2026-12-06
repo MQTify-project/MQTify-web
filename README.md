@@ -52,8 +52,7 @@ mqtify-web/
 │   │   ├── HeroSection.vue     # Top badge, value proposition, CTAs & video container
 │   │   ├── ArchitectureSection.vue # 3-layer animated topology & interactive data pipeline
 │   │   ├── FeaturesSection.vue # Core technical advantages & Cloud vs. Local comparison
-│   │   ├── UseCasesSection.vue # B2B OEM, Agri/Aqua Water Radar & Lab Maker mockups
-│   │   ├── ScenariosSection.vue# Real-world field challenges vs. MQTify solutions
+│   │   ├── SolutionsSection.vue # Unified B2B OEM, Agri/Aqua & Maker field solutions
 │   │   ├── PricingSection.vue  # Reactive 5-tier pricing grid with billing toggle
 │   │   ├── ConsultationSection.vue # Technical discussion card with pre-filled WhatsApp link
 │   │   └── AppFooter.vue       # Footer navigation, branding & dynamic copyright

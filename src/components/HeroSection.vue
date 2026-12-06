@@ -41,20 +41,20 @@ const playVideo = () => {
 
         <!-- Primary CTAs -->
         <div class="flex flex-wrap items-center gap-space-md pt-2">
-          <a
-            href="#pricing"
+          <RouterLink
+            to="/#pricing"
             class="inline-flex items-center justify-center gap-2 font-label-md text-label-md bg-primary-container text-on-primary px-space-lg py-3.5 rounded-xl shadow-md hover:opacity-95 transition-all">
             <span>{{ t.hero.ctaPrimary }}</span>
             <span class="material-symbols-outlined text-[18px]"
               >arrow_forward</span
             >
-          </a>
-          <a
-            href="#consultation"
+          </RouterLink>
+          <RouterLink
+            to="/#consultation"
             class="inline-flex items-center justify-center gap-2 font-label-md text-label-md bg-surface-container-lowest text-on-surface border border-outline-variant/40 px-space-lg py-3.5 rounded-xl hover:bg-surface-container transition-colors">
             <span class="material-symbols-outlined text-[18px]">forum</span>
             <span>{{ t.hero.ctaSecondary }}</span>
-          </a>
+          </RouterLink>
         </div>
 
         <!-- Hardware Ecosystem Badge Row -->

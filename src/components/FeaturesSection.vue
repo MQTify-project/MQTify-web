@@ -1,50 +1,7 @@
 <script setup>
-import { ref } from 'vue';
 import { useLocale } from '../composables/useLocale';
 
-const { t, locale } = useLocale();
-
-const activeLang = ref('cpp');
-const copied = ref(false);
-
-const snippets = {
-  cpp: `#include <WiFi.h>
-#include <PubSubClient.h>
-
-const char* topic = "mqtify/v1/subang-pond-02/telemetry";
-
-void loop() {
-  // Read optical DO probe via ADC or RS485
-  float do_val = readOpticalProbe();
-
-  char payload[128];
-  snprintf(payload, sizeof(payload), "{\\"do\\":%.2f,\\"temp\\":%.1f}", do_val, readWaterTemp());
-
-  client.publish(topic, payload);
-  delay(1000); // MQTify handles 10Hz streams effortlessly
-}`,
-  python: `import json, time
-import paho.mqtt.client as mqtt
-
-client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-client.tls_set()
-client.connect("broker.mqtify.io", 8883)
-
-while True:
-    payload = json.dumps({"do": 4.18, "temp": 29.4})
-    client.publish("mqtify/v1/subang-pond-02/telemetry", payload, qos=1)
-    time.sleep(1.0)`
-};
-
-const copySnippet = async () => {
-  try {
-    await navigator.clipboard.writeText(snippets[activeLang.value]);
-    copied.value = true;
-    setTimeout(() => { copied.value = false; }, 1800);
-  } catch {
-    // Clipboard API unavailable
-  }
-};
+const { t } = useLocale();
 </script>
 
 <template>
@@ -55,13 +12,13 @@ const copySnippet = async () => {
     <div class="max-w-7xl mx-auto space-y-12 lg:space-y-space-xl">
       <!-- Section Header -->
       <div class="max-w-3xl mx-auto text-center space-y-2">
-        <span class="font-label-md text-label-md uppercase text-primary font-semibold">
+        <span class="font-label-md text-label-md uppercase text-primary font-semibold tracking-wider">
           {{ t.features.eyebrow }}
         </span>
-        <h2 class="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+        <h2 class="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-on-surface font-bold">
           {{ t.features.title }}
         </h2>
-        <p class="font-body-md text-body-md text-on-surface-variant">
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
           {{ t.features.subtitle }}
         </p>
       </div>
@@ -71,14 +28,14 @@ const copySnippet = async () => {
         <article
           v-for="card in t.features.coreCards"
           :key="card.id"
-          class="rounded-xl bg-surface-container-low p-space-md sm:p-space-lg border border-outline-variant/30 shadow-sm flex flex-col gap-space-sm"
+          class="rounded-2xl bg-surface-container-low p-space-md sm:p-space-lg border border-outline-variant/25 shadow-sm flex flex-col gap-space-sm"
         >
           <div
-            class="w-10 h-10 rounded-lg bg-surface-container border border-outline-variant/30 text-on-surface flex items-center justify-center"
+            class="w-11 h-11 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0"
           >
-            <span class="material-symbols-outlined text-[20px]">{{ card.icon }}</span>
+            <span class="material-symbols-outlined text-[22px]">{{ card.icon }}</span>
           </div>
-          <h3 class="font-headline-sm text-lg sm:text-headline-sm text-on-surface pt-1 font-semibold">
+          <h3 class="font-headline-sm text-lg sm:text-headline-sm text-on-surface pt-1 font-bold">
             {{ card.title }}
           </h3>
           <p class="font-body-sm text-sm sm:text-body-sm text-on-surface-variant leading-relaxed">
@@ -87,57 +44,8 @@ const copySnippet = async () => {
         </article>
       </div>
 
-      <!-- Copy-Paste Firmware Quickstart -->
-      <div class="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden shadow-lg">
-        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/90 border-b border-slate-800">
-          <div class="flex items-center gap-3">
-            <span class="font-mono text-xs font-semibold text-slate-200">
-              {{ locale === 'id' ? 'Quickstart Firmware' : 'Firmware Quickstart' }}
-            </span>
-            <div class="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800">
-              <button
-                type="button"
-                @click="activeLang = 'cpp'"
-                :class="[
-                  'font-mono text-[11px] px-2.5 py-1 rounded-md transition-colors',
-                  activeLang === 'cpp' ? 'bg-slate-800 text-slate-100 font-semibold' : 'text-slate-400 hover:text-slate-200'
-                ]"
-              >
-                ESP32 / C++
-              </button>
-              <button
-                type="button"
-                @click="activeLang = 'python'"
-                :class="[
-                  'font-mono text-[11px] px-2.5 py-1 rounded-md transition-colors',
-                  activeLang === 'python' ? 'bg-slate-800 text-slate-100 font-semibold' : 'text-slate-400 hover:text-slate-200'
-                ]"
-              >
-                Python
-              </button>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <span class="hidden sm:inline font-mono text-xs text-slate-400">
-              1883 / 8883 TLS · QoS 1 · ~48 B
-            </span>
-            <button
-              type="button"
-              @click="copySnippet"
-              class="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
-            >
-              <span class="material-symbols-outlined text-[14px]">{{ copied ? 'check' : 'content_copy' }}</span>
-              <span>{{ copied ? (locale === 'id' ? 'Disalin' : 'Copied') : (locale === 'id' ? 'Salin' : 'Copy') }}</span>
-            </button>
-          </div>
-        </div>
-
-        <pre class="p-4 overflow-x-auto font-mono text-xs leading-relaxed text-slate-200"><code>{{ snippets[activeLang] }}</code></pre>
-      </div>
-
       <!-- Middle Comparison: Local App Mode vs. MQTify Cloud -->
-      <div class="rounded-xl bg-surface-container-low border border-outline-variant/30 p-4 sm:p-space-lg lg:p-space-xl space-y-4">
+      <div class="rounded-2xl bg-surface-container-low border border-outline-variant/25 p-4 sm:p-space-lg lg:p-space-xl space-y-4">
         <div class="max-w-2xl space-y-1">
           <h3 class="font-headline-md text-lg sm:text-headline-md text-on-surface font-bold">
             {{ t.features.comparison.title }}
@@ -147,7 +55,7 @@ const copySnippet = async () => {
           </p>
         </div>
 
-        <!-- Mobile Card View: Exclusively visible on small screens -->
+        <!-- Mobile Card View: Visible on small screens -->
         <div class="block lg:hidden space-y-3 pt-2">
           <div
             v-for="row in t.features.comparison.rows"
@@ -164,8 +72,8 @@ const copySnippet = async () => {
                 </span>
                 <p class="text-on-surface-variant leading-snug break-words">{{ row.local }}</p>
               </div>
-              <div class="p-2 rounded-lg bg-surface-container-low border border-outline-variant/30">
-                <span class="block text-[10px] uppercase font-mono font-bold text-emerald-400 mb-0.5">
+              <div class="p-2 rounded-lg bg-primary/10 border border-primary/20">
+                <span class="block text-[10px] uppercase font-bold text-primary mb-0.5">
                   {{ t.features.comparison.columns.cloud }}
                 </span>
                 <p class="text-on-surface font-semibold leading-snug break-words">{{ row.cloud }}</p>
@@ -174,18 +82,18 @@ const copySnippet = async () => {
           </div>
         </div>
 
-        <!-- Desktop Table: Exclusively visible on desktop (lg:block) -->
+        <!-- Desktop Table: Visible on desktop -->
         <div class="hidden lg:block w-full rounded-xl overflow-hidden border border-outline-variant/30 bg-surface-container-lowest">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-outline-variant/30 bg-surface-container-low/50">
-                <th class="py-3 px-4 font-label-md text-sm uppercase text-on-surface-variant font-bold">
+                <th class="py-3.5 px-4 font-label-md text-sm uppercase text-on-surface-variant font-bold">
                   {{ t.features.comparison.columns.feature }}
                 </th>
-                <th class="py-3 px-4 font-label-md text-sm uppercase text-on-surface-variant font-bold">
+                <th class="py-3.5 px-4 font-label-md text-sm uppercase text-on-surface-variant font-bold">
                   {{ t.features.comparison.columns.local }}
                 </th>
-                <th class="py-3 px-4 font-label-md text-sm uppercase text-primary font-bold">
+                <th class="py-3.5 px-4 font-label-md text-sm uppercase text-primary font-bold">
                   {{ t.features.comparison.columns.cloud }}
                 </th>
               </tr>
@@ -222,16 +130,15 @@ const copySnippet = async () => {
           </p>
         </div>
 
-        <!-- 2x2 Grid on Mobile/Tablet, 4-Column Row on Desktop -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <article
             v-for="pillar in t.features.cloudPillars.items"
             :key="pillar.id"
-            class="rounded-xl bg-surface-container-low p-4 sm:p-5 border border-outline-variant/30 flex flex-col justify-between transition-colors"
+            class="rounded-2xl bg-surface-container-low p-4 sm:p-5 border border-outline-variant/30 flex flex-col justify-between hover:border-primary/40 transition-colors"
           >
             <div>
-              <div class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant/30 text-on-surface flex items-center justify-center mb-3">
-                <span class="material-symbols-outlined text-[20px]">{{ pillar.icon }}</span>
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-[22px]">{{ pillar.icon }}</span>
               </div>
               <h4 class="font-headline-sm text-base text-on-surface font-bold">
                 {{ pillar.title }}
