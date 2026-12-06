@@ -2,12 +2,6 @@
 import { onMounted } from 'vue';
 import { useTheme } from './composables/useTheme';
 import AppHeader from './components/AppHeader.vue';
-import HeroSection from './components/HeroSection.vue';
-import FeaturesSection from './components/FeaturesSection.vue';
-import UseCasesSection from './components/UseCasesSection.vue';
-import ScenariosSection from './components/ScenariosSection.vue';
-import PricingSection from './components/PricingSection.vue';
-import ConsultationSection from './components/ConsultationSection.vue';
 import AppFooter from './components/AppFooter.vue';
 
 const { initTheme } = useTheme();
@@ -15,15 +9,10 @@ onMounted(() => initTheme());
 </script>
 
 <template>
-  <div class="min-h-screen bg-surface text-on-surface">
+  <div class="min-h-screen bg-surface text-on-surface flex flex-col">
     <AppHeader />
-    <main class="pt-16">
-      <HeroSection />
-      <FeaturesSection />
-      <UseCasesSection />
-      <ScenariosSection />
-      <PricingSection />
-      <ConsultationSection />
+    <main class="pt-14 sm:pt-16 flex-1">
+      <RouterView />
     </main>
     <AppFooter />
   </div>

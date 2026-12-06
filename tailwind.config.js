@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+import typography from '@tailwindcss/typography';
+export default {  
   content: ["./index.html", "./src/**/*.{vue,js,ts}"],
   darkMode: ["class", '[data-theme="dark"]'],
   theme: {
@@ -92,5 +93,5 @@ export default {
       }
     }
   },
-  plugins: []
+  plugins: [typography],
 };
