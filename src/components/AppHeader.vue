@@ -23,6 +23,8 @@ const navItems = [
 
 let ticking = false;
 
+const isNavActive = (to) => route.path === to || route.path.startsWith(`${to}/`);
+
 const closeMenu = () => {
   mobileMenuOpen.value = false;
 };
@@ -112,14 +114,14 @@ onUnmounted(() => {
             :to="item.to"
             :class="[
               'relative py-1 font-label-md text-xs xl:text-label-md transition-colors duration-200',
-              route.path === item.to
+              isNavActive(item.to)
                 ? 'text-primary font-bold'
                 : 'text-on-surface-variant hover:text-on-surface font-medium',
             ]"
           >
             {{ t.nav[item.labelKey] }}
             <span
-              v-if="route.path === item.to"
+              v-if="isNavActive(item.to)"
               class="absolute bottom-0 left-0 w-full h-[2px] bg-primary rounded-full transition-all duration-300"
             ></span>
           </RouterLink>
@@ -190,7 +192,7 @@ onUnmounted(() => {
           @click="closeMenu"
           :class="[
             'p-3 rounded-xl transition-colors font-medium text-sm',
-            route.path === item.to
+            isNavActive(item.to)
               ? 'bg-primary-fixed/40 text-primary font-bold'
               : 'text-on-surface-variant hover:bg-surface-container',
           ]"
