@@ -26,9 +26,13 @@ const { t } = useLocale();
       <!-- Top Grid: 3 Core Advantage Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md lg:gap-space-lg">
         <article
-          v-for="card in t.features.coreCards"
+          v-for="(card, idx) in t.features.coreCards"
           :key="card.id"
-          class="rounded-2xl bg-surface-container-low p-space-md sm:p-space-lg border border-outline-variant/25 shadow-sm flex flex-col gap-space-sm"
+          data-reveal
+          :class="[
+            'reveal-fade-up rounded-2xl bg-surface-container-low p-space-md sm:p-space-lg border border-outline-variant/25 shadow-sm flex flex-col gap-space-sm hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300',
+            idx === 1 ? 'delay-100' : idx === 2 ? 'delay-200' : ''
+          ]"
         >
           <div
             class="w-11 h-11 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0"

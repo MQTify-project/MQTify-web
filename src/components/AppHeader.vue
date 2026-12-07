@@ -149,12 +149,31 @@ onUnmounted(() => {
             </button>
           </div>
 
+          <!-- Desktop Technical Chat CTA with Interactive Micro-Animations -->
           <RouterLink
             to="/#consultation"
-            class="hidden lg:inline-flex items-center justify-center font-label-md text-xs bg-primary-container text-on-primary rounded-full font-semibold shadow-sm hover:opacity-95 transition-all duration-300 active:scale-95"
-            :class="scrollProgress > 0.5 ? 'px-3.5 py-1.5' : 'px-4 py-2'"
+            class="group relative hidden lg:inline-flex items-center justify-center gap-1.5 font-label-md text-xs font-semibold rounded-full overflow-hidden transition-all duration-300 active:scale-95 shadow-sm hover:shadow-[0_0_20px_rgba(16,185,129,0.35)]"
+            :class="scrollProgress > 0.5 ? 'px-4 py-1.5' : 'px-5 py-2'"
           >
-            {{ t.nav.cta }}
+            <!-- Glowing gradient background with smooth hover transition -->
+            <span
+              class="absolute inset-0 bg-gradient-to-r from-emerald-600 via-primary-container to-emerald-500 transition-transform duration-500 ease-out group-hover:scale-105"
+            ></span>
+
+            <!-- Shimmer sweep beam that travels across on hover -->
+            <span
+              class="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none"
+            ></span>
+
+            <!-- Button text & icon -->
+            <span class="relative z-10 text-on-primary font-bold tracking-wide">
+              {{ t.nav.cta }}
+            </span>
+            <span
+              class="material-symbols-outlined relative z-10 text-[16px] text-on-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:rotate-6"
+            >
+              forum
+            </span>
           </RouterLink>
 
           <button
@@ -202,9 +221,10 @@ onUnmounted(() => {
         <RouterLink
           to="/#consultation"
           @click="closeMenu"
-          class="p-3 rounded-xl font-semibold text-primary bg-primary/10 hover:bg-primary/20 text-sm mt-1"
+          class="flex items-center justify-between p-3.5 rounded-xl font-semibold text-xs text-primary bg-primary/10 border border-primary/20 hover:bg-primary/20 active:scale-[0.99] transition-all mt-1"
         >
-          {{ t.nav.cta }}
+          <span>{{ t.nav.cta }}</span>
+          <span class="material-symbols-outlined text-[18px]">chat</span>
         </RouterLink>
       </nav>
     </div>

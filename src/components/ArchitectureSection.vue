@@ -511,7 +511,7 @@ onUnmounted(() => {
       <!-- ============================================================ -->
       <div
         data-reveal
-        class="rounded-2xl bg-surface-container-lowest border border-outline-variant/30 p-5 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center opacity-0 translate-y-8 transition-all duration-700 ease-out">
+        class="rounded-2xl bg-surface-container-lowest border-2 border-primary-container shadow-xl ring-2 ring-primary-container/15 p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center opacity-0 translate-y-8 transition-all duration-700 ease-out">
         <!-- Left Column: Copy & Active Tab Explanation -->
         <div class="lg:col-span-5 space-y-4">
           <div
@@ -573,7 +573,7 @@ onUnmounted(() => {
 
           <!-- Fixed Height Container: 370px on desktop, zero vertical shift -->
           <div
-            class="rounded-2xl bg-surface-container-low border border-outline-variant/30 p-4 sm:p-5 h-[410px] sm:h-[370px] flex flex-col justify-between overflow-hidden">
+            class="rounded-2xl bg-surface-container-low border border-outline-variant/30 p-4 sm:p-5 min-h-[520px] sm:min-h-0 sm:h-[370px] flex flex-col justify-between overflow-visible sm:overflow-hidden">
             <!-- ==================== TAB 1: INGEST ==================== -->
             <template v-if="activeInsightTab === 'ingest'">
               <!-- Top Header Strip -->
@@ -593,18 +593,27 @@ onUnmounted(() => {
 
               <!-- Center Stage -->
               <div
-                class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-center my-auto">
+                class="grid grid-cols-1 sm:grid-cols-11 gap-2.5 sm:gap-3 items-center my-2 sm:my-auto">
                 <div
                   :class="[
-                    'sm:col-span-5 rounded-lg bg-slate-950 border p-3 font-mono text-[11px] leading-relaxed transition-colors duration-300',
-                    ingestPulse ? 'border-slate-600' : 'border-slate-800',
+                    'sm:col-span-5 rounded-lg bg-slate-950 border p-3 font-mono text-[11px] leading-relaxed transition-all duration-300',
+                    ingestPulse
+                      ? 'telemetry-pulse-glow'
+                      : 'border-slate-800 shadow-sm',
                   ]">
                   <div
                     class="text-[10px] text-slate-400 font-mono uppercase tracking-wider mb-1.5 flex items-center justify-between">
                     <span>1883 / 8883 TLS</span>
-                    <span class="text-emerald-400">QoS 1</span>
+                    <span class="inline-flex items-center gap-1 text-emerald-400 font-bold">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-emerald-400"
+                        :class="{ 'animate-ping': ingestPulse }"
+                      ></span>
+                      QoS 1
+                    </span>
                   </div>
-                  <pre class="text-emerald-300 overflow-x-auto text-[10px] leading-snug">
+                  <pre
+                    class="text-emerald-300 overflow-x-auto text-[10px] leading-snug">
 {
   "ts": {{ currentIngest.ts }},
   "dev_id": "{{ currentIngest.dev_id }}",
@@ -616,7 +625,8 @@ onUnmounted(() => {
   },
   "rssi": {{ currentIngest.rssi }},
   "v_bat": {{ currentIngest.v_bat }}
-}</pre>
+}</pre
+                  >
                 </div>
 
                 <div
@@ -657,7 +667,11 @@ onUnmounted(() => {
                     >
                     <p
                       class="text-base font-bold text-on-surface mt-0.5 tabular-nums font-mono">
-                      {{ currentIngest.do_mg_l }} <span class="text-[10px] font-normal text-on-surface-variant">mg/L</span>
+                      {{ currentIngest.do_mg_l }}
+                      <span
+                        class="text-[10px] font-normal text-on-surface-variant"
+                        >mg/L</span
+                      >
                     </p>
                   </div>
                   <div
@@ -680,7 +694,8 @@ onUnmounted(() => {
                     class="rounded-lg bg-surface-container-lowest border border-outline-variant/25 p-2.5 col-span-2 flex items-center justify-between gap-2">
                     <span
                       class="text-[11px] text-on-surface-variant font-mono truncate"
-                      >aerator_kincir_1 · {{ currentIngest.v_bat }}V · {{ currentIngest.rssi }} dBm</span
+                      >aerator_kincir_1 · {{ currentIngest.v_bat }}V ·
+                      {{ currentIngest.rssi }} dBm</span
                     >
                     <span
                       class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono font-bold shrink-0"
