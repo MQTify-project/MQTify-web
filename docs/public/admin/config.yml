@@ -1,0 +1,33 @@
+backend:
+  name: github
+  repo: MQTify-project/MQTify-web # Upstream organization repository
+  branch: main
+
+# Enable local testing without OAuth errors (comment out before pushing PR)
+local_backend: true
+
+media_folder: 'docs/public/assets'
+public_folder: '/assets'
+
+collections:
+  - name: 'guides'
+    label: 'Guides & Tutorials'
+    folder: 'docs/guide'
+    create: true
+    extension: 'md'
+    format: 'yaml-frontmatter'
+    fields:
+      - { label: 'Title', name: 'title', widget: 'string' }
+      - { label: 'Description', name: 'description', widget: 'string' }
+      - { label: 'Body Content', name: 'body', widget: 'markdown' }
+
+  - name: 'reference'
+    label: 'API & Reference'
+    folder: 'docs/reference'
+    create: true
+    extension: 'md'
+    format: 'yaml-frontmatter'
+    fields:
+      - { label: 'Title', name: 'title', widget: 'string' }
+      - { label: 'Description', name: 'description', widget: 'string' }
+      - { label: 'Body Content', name: 'body', widget: 'markdown' }
