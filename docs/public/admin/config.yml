@@ -1,10 +1,7 @@
 backend:
   name: github
-  repo: MQTify-project/MQTify-web # Upstream organization repository
+  repo: ahmadzakirhanif08/mqtify-stagging-public
   branch: main
-
-# Enable local testing without OAuth errors (comment out before pushing PR)
-local_backend: true
 
 media_folder: 'docs/public/assets'
 public_folder: '/assets'
