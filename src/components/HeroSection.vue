@@ -25,25 +25,31 @@ const playVideo = () => {
       <!-- Left Column -->
       <div class="lg:col-span-7 space-y-space-lg">
         <div
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md border border-primary/15">
+          data-reveal
+          class="reveal-fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md border border-primary/15">
           <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
           <span>{{ t.hero.badge }}</span>
         </div>
 
         <h1
-          class="font-headline-xl text-headline-xl-mobile lg:text-headline-xl text-on-surface">
+          data-reveal
+          class="reveal-fade-up delay-100 font-headline-xl text-headline-xl-mobile lg:text-headline-xl text-on-surface">
           {{ t.hero.headline }}
         </h1>
 
-        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+        <p
+          data-reveal
+          class="reveal-fade-up delay-200 font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
           {{ t.hero.subheadline }}
         </p>
 
         <!-- Primary CTAs -->
-        <div class="flex flex-wrap items-center gap-space-md pt-2">
+        <div
+          data-reveal
+          class="reveal-fade-up delay-300 flex flex-wrap items-center gap-space-md pt-2">
           <RouterLink
             to="/#pricing"
-            class="inline-flex items-center justify-center gap-2 font-label-md text-label-md bg-primary-container text-on-primary px-space-lg py-3.5 rounded-xl shadow-md hover:opacity-95 transition-all">
+            class="inline-flex items-center justify-center gap-2 font-label-md text-label-md bg-primary-container text-on-primary px-space-lg py-3.5 rounded-xl shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
             <span>{{ t.hero.ctaPrimary }}</span>
             <span class="material-symbols-outlined text-[18px]"
               >arrow_forward</span
@@ -51,7 +57,7 @@ const playVideo = () => {
           </RouterLink>
           <RouterLink
             to="/#consultation"
-            class="inline-flex items-center justify-center gap-2 font-label-md text-label-md bg-surface-container-lowest text-on-surface border border-outline-variant/40 px-space-lg py-3.5 rounded-xl hover:bg-surface-container transition-colors">
+            class="inline-flex items-center justify-center gap-2 font-label-md text-label-md bg-surface-container-lowest text-on-surface border border-outline-variant/40 px-space-lg py-3.5 rounded-xl hover:bg-surface-container hover:border-primary/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
             <span class="material-symbols-outlined text-[18px]">forum</span>
             <span>{{ t.hero.ctaSecondary }}</span>
           </RouterLink>
@@ -78,7 +84,7 @@ const playVideo = () => {
       </div>
 
       <!-- Right Column: 16:9 YouTube Video Container -->
-      <div class="lg:col-span-5 mt-6 lg:mt-0">
+      <div data-reveal class="lg:col-span-5 mt-6 lg:mt-0 reveal-scale-up delay-200">
         <div
           class="relative w-full rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-xl p-1.5 sm:p-3 overflow-hidden">
           <!-- Active YouTube iframe -->

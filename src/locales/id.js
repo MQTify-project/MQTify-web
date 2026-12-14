@@ -4,54 +4,54 @@ export default {
     solutions: "Solusi",
     pricing: "Harga",
     about: "Tentang",
-    cta: "Tanya Tim Teknis"
+    cta: "Bicara dengan Kami!"
   },
   hero: {
-    badge: "Aplikasi Dashboard IoT Bebas Ribet",
-    headline: "Pantau & Kontrol Alat IoT Langsung dari HP",
+    badge: "Dasbor MQTT + Alarm 24/7",
+    headline: "Alarm MQTT Anda Tetap Berbunyi, Meski Ponsel Terkunci",
     subheadline:
-      "Tinggal sambungkan ESP32, Arduino, atau gateway PLC lewat protokol MQTT. Bangun dashboard monitoring siap pakai dalam hitungan menit—lengkap dengan notifikasi alarm otomatis dan penyimpanan histori data tanpa perlu coding aplikasi mobile dari nol.",
-    ctaPrimary: "Coba Gratis Sekarang",
-    ctaSecondary: "Konsultasi Teknis",
-    hardwareLabel: "Bisa Terhubung Langsung Dengan",
+      "Hubungkan ESP32, Arduino, atau gateway PLC Anda lewat MQTT standar. Dapatkan dasbor live, alarm push 24/7, dan riwayat data hingga 365 hari—tanpa perlu mengelola server dan tanpa membuat aplikasi sendiri.",
+    ctaPrimary: "Mulai Gratis",
+    ctaSecondary: "Bicara dengan Teknisi",
+    hardwareLabel: "Kompatibel Dengan",
     hardwareBadges: ["ESP32 / ESP8266", "Arduino", "Modbus RS485", "PLC Industri", "Raspberry Pi", "LoRaWAN"],
     videoBadges: {
       productDemo: "DEMO APLIKASI",
-      playVideo: "Putar Video Demo",
+      playVideo: "Tonton Video Demo",
       comingSoon: "Video Demo Segera Hadir",
-      walkthrough: "Cuplikan Langsung di HP"
+      walkthrough: "Demo Langsung di Ponsel"
     },
     preview: {
-      badge: "Pratinjau Live",
-      title: "Panel Kontrol · Pabrik Utama",
+      badge: "Telemetri Live",
+      title: "Node Kontrol · Pabrik Utama",
       liveStatus: "LIVE · 10Hz",
-      bufferLabel: "Kondisi Buffer",
+      bufferLabel: "Status Buffer",
       bufferValue: "Optimal",
-      brokerStatus: "Broker Aktif",
+      brokerStatus: "Broker Terhubung",
       metrics: [
-        { label: "Suhu Ruang Pendingin", value: "-4.2°C", trend: "Stabil" },
+        { label: "Suhu Cold Room", value: "-4.2°C", trend: "Stabil" },
         { label: "Oksigen Terlarut (DO)", value: "6.8 mg/L", trend: "+0.3" },
-        { label: "Arus Motor Konveyor", value: "14.2 A", trend: "Normal" }
+        { label: "Beban Motor Konveyor", value: "14.2 A", trend: "Normal" }
       ],
       actuatorLabel: "Pompa Sirkulasi Utama",
-      actuatorState: "MENYALA"
+      actuatorState: "AKTIF"
     }
   },
   architecture: {
-    eyebrow: "Posisi MQTify di Layer IoT",
-    title: "Jembatan Praktis Antara Alat Lapangan & Layar HP Anda",
+    eyebrow: "Posisi MQTify",
+    title: "Jembatan Praktis antara Perangkat Keras dan Ponsel Anda",
     subtitle:
-      "Sambungkan perangkat MQTT Anda langsung ke MQTify—tanpa harus beli server sendiri, pusing urus instalasi Docker, atau coding aplikasi Android dari nol.",
+      "Hubungkan perangkat MQTT standar ke MQTify—tanpa instalasi server, tanpa repot memelihara Docker, dan tanpa membuat aplikasi mobile sendiri.",
     flows: {
-      telemetry: "Data Sensor (MQTT)",
-      commands: "Perintah Kontrol",
-      alerts: "Tampilan Live & Alarm 24/7",
-      actions: "Aksi Operator"
+      telemetry: "Telemetri MQTT",
+      commands: "Perintah MQTT",
+      alerts: "Tampilan Live & Peringatan 24/7",
+      actions: "Tindakan Operator"
     },
     protocols: ["MQTT", "Gateway Modbus", "PLC", "ESP32", "LoRaWAN"],
     layers: {
       hardware: {
-        title: "Perangkat di Lapangan",
+        title: "Perangkat Lapangan Anda",
         items: [
           {
             icon: "memory",
@@ -61,40 +61,40 @@ export default {
           {
             icon: "router",
             title: "Gateway Industri",
-            desc: "Gateway Modbus RS485, PLC, atau LoRaWAN yang diteruskan ke MQTT."
+            desc: "Gateway Modbus RS485, PLC, atau LoRaWAN yang dijembatani ke MQTT."
           },
           {
             icon: "settings_remote",
             title: "Relay & Aktuator",
-            desc: "Pompa air, kincir tambak, katup, dan panel kontrol motor."
+            desc: "Pompa, kincir air tambak, katup, dan panel kontrol motor."
           }
         ]
       },
       platform: {
         title: "Platform MQTify",
-        subtitle: "Broker MQTT, sistem alarm & dashboard HP dalam satu tempat",
-        badge: "Tanpa Ribet Server",
-        footerNote: "Bisa pakai broker sendiri (BYOB) atau langsung MQTify Cloud",
+        subtitle: "Broker MQTT, rules engine & UI mobile siap pakai",
+        badge: "Tanpa Setup Server",
+        footerNote: "Bisa dengan broker sendiri (BYOB) atau MQTify Managed Cloud",
         pillars: [
           {
             icon: "hub",
             title: "Hubungkan",
-            points: ["Broker Cloud TLS", "Pakai Broker Sendiri", "Format JSON Standar"]
+            points: ["Broker TLS Terkelola", "Gunakan Broker Sendiri", "JSON MQTT Standar"]
           },
           {
             icon: "monitoring",
             title: "Pantau",
-            points: ["Stream Live 10Hz", "Widget Radar & Gauge", "Riwayat 365 Hari"]
+            points: ["Stream Live 10Hz", "Gauge & Radar Lapangan", "Riwayat 365 Hari"]
           },
           {
             icon: "notifications_active",
             title: "Peringatan",
-            points: ["Pantauan Server 24/7", "Push Notification", "Prediksi Stok Habis"]
+            points: ["Aturan Cloud 24/7", "Notifikasi Push", "Prakiraan Stok Habis"]
           },
           {
             icon: "swipe_right",
-            title: "Kendalikan",
-            points: ["Geser Konfirmasi", "Kunci PIN Tombol", "Kontrol Relay Aman"]
+            title: "Kendali",
+            points: ["Geser untuk Konfirmasi", "Proteksi PIN", "Relay Instan"]
           }
         ]
       },
@@ -103,304 +103,304 @@ export default {
         items: [
           {
             icon: "engineering",
-            title: "Operator & Petambak",
-            desc: "Terima alarm 24/7 dan nyalakan pompa atau kincir langsung dari HP."
+            title: "Operator Lapangan",
+            desc: "Menerima alarm sepanjang waktu dan menyalakan pompa dengan aman dari ponsel."
           },
           {
             icon: "storefront",
             title: "Integrator & Klien",
-            desc: "Serahkan aplikasi berlogo perusahaan sendiri tanpa bikin tim software."
+            desc: "Berikan dasbor white-label bermerek sendiri tanpa tim developer."
           },
           {
             icon: "school",
-            title: "Mahasiswa & Maker",
-            desc: "Langsung punya tampilan rapi 10Hz untuk demo, lomba, atau sidang."
+            title: "Maker & Peneliti",
+            desc: "Tampilkan telemetri live 10Hz yang rapi langsung dari meja lab."
           }
         ],
-        footer: "Siap pakai di Android & Web—tidak perlu coding tampilan lagi."
+        footer: "Tersedia di Android & Web—tanpa kode frontend yang perlu Anda rawat."
       }
     },
     insight: {
       eyebrow: "Pipeline Telemetri & Aturan",
-      title: "Dari Data Mentah MQTT Menjadi Peringatan & Aksi Nyata",
+      title: "Dari Payload MQTT Mentah Menjadi Keputusan Lapangan",
       subtitle:
-        "Jangan cuma memandangi log JSON yang terus berjalan. MQTify otomatis membaca payload sensor, mendeteksi anomali, dan langsung mengirim alarm ke HP Anda.",
+        "Jangan hanya memandangi log JSON yang terus bergulir. MQTify mem-parsing telemetri masuk, menandai anomali nyata berdasarkan batas Anda, dan mengirim peringatan instan ke ponsel.",
       tabs: [
-        { id: "ingest", icon: "data_object", label: "1. Terima Data" },
+        { id: "ingest", icon: "data_object", label: "1. Terima" },
         { id: "alert", icon: "warning", label: "2. Peringatan" },
-        { id: "action", icon: "touch_app", label: "3. Aksi Kontrol" }
+        { id: "action", icon: "touch_app", label: "3. Tindakan" }
       ],
       views: {
         ingest: {
-          title: "Parsing JSON Otomatis Tanpa Coding",
-          desc: "Cukup kirim JSON standar dari ESP32 atau gateway PLC. MQTify langsung memetakan setiap nilai sensor ke gauge dan grafik hingga 10Hz.",
+          title: "Parsing JSON Tanpa Kode",
+          desc: "Kirim JSON standar dari ESP32 atau gateway PLC mana pun. MQTify otomatis memetakan key ke gauge live dan grafik time-series hingga 10Hz.",
           topic: "mqtify/v1/subang-pond-04/telemetry",
-          status: "Terbaca · Stream 10Hz"
+          status: "Ter-parse · Stream 10Hz"
         },
         alert: {
-          title: "Tambak Subang 04 · Oksigen Rendah",
-          desc: "Aturan server memantau data 24/7. Begitu kadar oksigen terlarut (DO) turun di bawah batas aman, notifikasi darurat langsung berbunyi meski layar HP terkunci.",
+          title: "Tambak Subang 04 · Peringatan DO Rendah",
+          desc: "Aturan di sisi server memantau telemetri Anda sepanjang waktu. Begitu oksigen terlarut turun di bawah batas aman, peringatan push kritis langsung terkirim—bahkan saat ponsel terkunci.",
           threshold: "Min: 4.0 mg/L",
           badge: "KRITIS",
-          alertTitle: "Oksigen Terlarut Di Bawah 4.0 mg/L",
+          alertTitle: "Oksigen Terlarut di Bawah 4.0 mg/L",
           originator: "Sumber: Tambak Subang 04",
-          status: "Aktif · Terkirim ke 3 Operator"
+          status: "Aktif · Push Terkirim ke 3 Operator"
         },
         action: {
-          title: "Tindakan Jarak Jauh yang Aman",
-          desc: "Ambil tindakan detik itu juga dari mana saja. Gunakan kontrol geser (slide-to-confirm) untuk menyalakan kincir tambak atau pompa tanpa takut salah pencet.",
-          cmdTopic: "tambak/subang_04/cmd",
-          cmdPayload: '{"aerator_kincir_1": 1}',
-          sliderText: "Geser untuk nyalakan Kincir Tambak 1",
-          ackText: "Respons perangkat diterima (48ms)"
+          title: "Intervensi Jarak Jauh yang Aman",
+          desc: "Tanggapi seketika dari mana saja. Switch geser-untuk-konfirmasi dan kunci PIN memungkinkan Anda menyalakan kincir air atau pompa cadangan tanpa risiko salah sentuh.",
+          cmdTopic: "mqtify/v1/subang-pond-04/cmd",
+          cmdPayload: '{"aerator_1": 1}',
+          sliderText: "Geser untuk mengaktifkan Kincir Air 1",
+          ackText: "ACK diterima dalam 48ms"
         }
       }
     },
     positioning: {
-      eyebrow: "Kenapa Pilih MQTify?",
-      title: "Jalan Tengah Antara Platform Server Berat & Aplikasi IoT Mahal",
+      eyebrow: "Mengapa MQTify?",
+      title: "Titik Tengah antara Platform Enterprise yang Berat dan Aplikasi IoT Konsumen",
       subtitle:
-        "Anda tidak harus paham infrastruktur server Linux hanya untuk memantau sensor—dan tidak perlu bayar mahal saat jumlah alat mulai bertambah.",
+        "Anda tidak seharusnya mengurus server Linux hanya untuk memantau sensor—atau membayar mahal untuk aplikasi hobi yang terbatas saat skala bertambah.",
       cards: [
         {
           id: "enterprise",
-          tag: "Server Berat (Self-Hosted)",
+          tag: "Enterprise Self-Hosted",
           icon: "dns",
           highlighted: false,
           title: "Platform Enterprise",
           description:
-            "Sangat lengkap untuk tim IT besar, tapi terlalu rumit jika Anda cuma ingin alat segera jalan di lapangan.",
+            "Andal untuk departemen IT besar, tetapi berlebihan jika Anda hanya ingin perangkat lapangan cepat online.",
           points: [
-            "Butuh PC/server khusus & perawatan database sendiri",
-            "Kurva belajar infrastruktur IT & Docker cukup tinggi",
-            "Terlalu berat untuk proyek lapangan skala kecil-menengah"
+            "Butuh server/VPS khusus & tuning database",
+            "Kurva belajar infrastruktur IT & DevOps yang curam",
+            "Dibuat untuk tim IT besar, bukan deployment lapangan kecil-menengah"
           ]
         },
         {
           id: "mqtify",
-          tag: "Posisi Paling Pas",
+          tag: "Titik Tengah yang Pas",
           icon: "bolt",
           highlighted: true,
-          title: "MQTify (Simpel, Andal & Terjangkau)",
+          title: "MQTify (Sederhana, Siap Lapangan & Terjangkau)",
           description:
-            "Dirancang khusus untuk engineer, panel maker, petambak, dan maker yang butuh keandalan tanpa pusing urusan server.",
+            "Dibuat untuk insinyur, panel builder, petani, dan maker yang menginginkan keandalan industri tanpa pusing urusan server.",
           points: [
-            "Tanpa instalasi server—atau sambung ke broker MQTT Anda",
-            "Fitur lapangan lengkap: alarm 24/7 & slide-to-confirm",
-            "Harga jauh lebih bersahabat untuk skala 1 sampai 75+ alat"
+            "Tanpa setup server—atau sambungkan ke broker MQTT yang sudah ada",
+            "Pengaman industri: alarm sepanjang waktu & geser-untuk-konfirmasi",
+            "Harga sederhana yang adil, dari 3 hingga 75+ perangkat"
           ]
         },
         {
           id: "consumer",
-          tag: "Builder Berbayar",
+          tag: "Aplikasi Hobi",
           icon: "widgets",
           highlighted: false,
-          title: "Aplikasi IoT Umum",
+          title: "Aplikasi IoT Konsumen",
           description:
-            "Cepat untuk coba-coba awal, tapi sering terkendala biaya langganan dan keterikatan library saat mulai komersial.",
+            "Cepat untuk percobaan LED pertama, tetapi terbatas dan mahal saat Anda memasang perangkat komersial sungguhan.",
           points: [
-            "Terikat library khusus & sulit pindah platform",
-            "Biaya langganan cepat melonjak saat tambah perangkat",
-            "Kurang fleksibel untuk standar MQTT & gateway PLC"
+            "Library proprietary & vendor lock-in",
+            "Biaya langganan naik seiring jumlah perangkat",
+            "Kurang cocok untuk MQTT terbuka & gateway PLC industri"
           ]
         }
       ]
     }
   },
   features: {
-    eyebrow: "SOLUSI LAPANGAN",
-    title: "Mengatasi Masalah Klasik Monitoring IoT di Lapangan",
+    eyebrow: "Dibuat untuk Operasi Lapangan",
+    title: "Mengatasi Masalah Nyata dalam Pemantauan IoT",
     subtitle:
-      "Aplikasi gratisan biasanya cuma jalan kalau layar HP nyala. MQTify dibangun khusus untuk operasional 24 jam non-stop.",
+      "Aplikasi klien biasa berhenti bekerja saat layar ponsel mati. MQTify dirancang untuk operasi lapangan yang berjalan terus sepanjang waktu.",
     coreCards: [
       {
         id: "alarms",
         icon: "notifications_active",
-        title: "Alarm Tetap Nyala 24/7",
+        title: "Alarm Latar Belakang 24/7",
         description:
-          "Notifikasi bahaya langsung masuk ke HP walau aplikasi sedang ditutup atau layar terkunci. Begitu sensor melewati batas aman, alarm langsung bunyi detik itu juga."
+          "Notifikasi push sampai ke ponsel Anda meski aplikasi ditutup atau terkunci. Begitu telemetri melewati batas, Anda langsung tahu—di mana pun berada."
       },
       {
         id: "slide-confirm",
         icon: "swipe_right",
-        title: "Kontrol Geser Anti-Salah Pencet",
+        title: "Proteksi Salah Sentuh",
         description:
-          "Salah pencet tombol relay bisa bikin mesin atau aerator mati mendadak. MQTify menggunakan slide-to-confirm dan PIN khusus agar perintah penting tetap aman."
+          "Satu sentuhan tak sengaja bisa mematikan motor konveyor atau kincir air tambak yang kritis. MQTify melindungi perintah dengan geser-untuk-konfirmasi dan kunci PIN."
       },
       {
         id: "stream",
         icon: "speed",
-        title: "Streaming Cepat & Ringan (10Hz)",
+        title: "Streaming 10Hz yang Mulus",
         description:
-          "Data sensor masuk berkali-kali per detik tanpa bikin HP nge-lag atau force close. Grafik dan gauge tetap bergerak mulus berkat pengelolaan memori yang rapi."
+          "Update sensor frekuensi tinggi mengalir mulus tanpa grafik lag atau browser mobile crash. Angka dan gauge tetap responsif."
       }
     ],
     comparison: {
-      title: "Mode Mandiri (Lokal) vs Layanan MQTify Cloud",
+      title: "Mode Klien Lokal vs. MQTify Cloud",
       subtitle:
-        "Gunakan mode lokal gratis untuk eksperimen dan uji coba meja kerja. Beralih ke Cloud saat alat mulai dipakai operasional terus-menerus.",
+        "Gunakan mode lokal gratis untuk prototipe lab dan pengecekan di meja kerja. Pindah ke Cloud saat perangkat harus berjalan sepanjang waktu.",
       columns: {
         feature: "KEBUTUHAN",
-        local: "MODE MANDIRI (BYOB / LOKAL)",
+        local: "MODE KLIEN LOKAL (BYOB)",
         cloud: "LAYANAN MQTIFY CLOUD"
       },
       rows: [
         {
           feature: "Broker MQTT",
-          local: "Pakai broker sendiri (LAN / VPS lokal)",
-          cloud: "Tinggal pakai, terkelola & aman (TLS)"
+          local: "Gunakan broker sendiri (LAN / self-hosted)",
+          cloud: "Cluster broker TLS terkelola, tanpa konfigurasi"
         },
         {
           feature: "Akses Jarak Jauh",
-          local: "Hanya jaringan lokal / butuh VPN rumit",
-          cloud: "Bisa diakses dari mana saja via internet"
+          local: "Hanya jaringan lokal, atau VPN yang rumit",
+          cloud: "Bisa diakses dari mana saja lewat HTTPS/WSS aman"
         },
         {
-          feature: "Penyimpanan Riwayat Data",
-          local: "Hanya tampil saat itu juga (hilang saat ditutup)",
-          cloud: "Tersimpan aman hingga 365 hari (Time-Series)"
+          feature: "Retensi Riwayat",
+          local: "Buffer RAM sementara (hilang saat aplikasi ditutup)",
+          cloud: "Data time-series hingga 365 hari"
         },
         {
-          feature: "Alarm & Peringatan Dini",
-          local: "Mati saat aplikasi ditutup",
-          cloud: "Server aktif 24/7 memantau dan kirim notifikasi"
+          feature: "Alarm Latar Belakang",
+          local: "Berhenti saat ponsel terkunci",
+          cloud: "Aturan di sisi server mengirim alarm instan"
         },
         {
-          feature: "Akses Bersama Tim",
-          local: "Terkunci di satu HP saja",
-          cloud: "Bisa dibagi ke tim dengan hak akses berbeda"
+          feature: "Kolaborasi Tim",
+          local: "Terbatas pada satu ponsel",
+          cloud: "Sinkronisasi layout multi-perangkat, dengan peran tim di Business Core"
         }
       ]
     },
     cloudPillars: {
-      title: "4 Keunggulan Infrastruktur MQTify Cloud",
+      title: "Empat Andalan MQTify Cloud",
       subtitle:
-        "Biar tim Anda fokus menyempurnakan alat dan sensor di lapangan, urusan server biar kami yang tangani.",
+        "Fokus pada kalibrasi sensor dan keandalan perangkat; urusan uptime dan keamanan server kami yang tangani.",
       items: [
         {
           id: "managed-broker",
           icon: "cloud_done",
-          title: "Broker Siap Pakai",
+          title: "Broker Terkelola",
           description:
-            "Klaster EMQX dengan enkripsi TLS dan sistem token per perangkat. Bebas pusing urusan sertifikat SSL dan maintenance server."
+            "Cluster EMQX dengan isolasi ACL dinamis dan sertifikat TLS otomatis. Tanpa perawatan server."
         },
         {
           id: "historical-analytics",
           icon: "timeline",
-          title: "Riwayat & Ekspor Laporan",
+          title: "Log Historis & Ekspor",
           description:
-            "Data tersimpan otomatis dalam time-series database. Mudah mengecek tren mingguan dan unduh laporan CSV/PDF untuk klien."
+            "Telemetri dicatat terus-menerus ke database time-series. Tinjau tren operasional dan ekspor laporan CSV kapan saja."
         },
         {
           id: "depletion-forecast",
           icon: "query_stats",
-          title: "Prediksi Habisnya Stok",
+          title: "Prakiraan Stok Habis",
           description:
-            "Ketahui estimasi sisa hari sebelum pakan silo atau tangki cairan habis berdasarkan pola konsumsi harian."
+            "Lihat berapa hari pakan atau stok tersisa di silo dan tangki, diproyeksikan dari kurva konsumsi nyata, sebelum kehabisan."
         },
         {
           id: "actionable-insights",
           icon: "insights",
-          title: "Pencegahan Kerusakan Dini",
+          title: "Peringatan Batas Cerdas",
           description:
-            "Tangkap tanda-tanda keausan motor atau getaran abnormal sebelum mesin industri benar-benar rusak."
+            "Atur batas untuk getaran motor, suhu bearing, atau metrik apa pun, dan dapatkan peringatan saat ada pergeseran sebelum peralatan rusak di lapangan."
         }
       ]
     }
   },
   solutions: {
     eyebrow: "Solusi Lapangan",
-    title: "Dirancang Sesuai Kebutuhan Sektor Anda",
-    subtitle: "Mulai dari tambak udang pesisir, integrator panel listrik pabrik, hingga meja riset kampus.",
-    situationLabel: "Kendala di Lapangan",
-    solutionLabel: "Solusi dengan MQTify",
-    benefitLabel: "Manfaat Langsung",
+    title: "Disesuaikan dengan Tantangan Sektor Anda",
+    subtitle: "Dari tambak akuakultur di pedesaan dan panel kontrol industri hingga meja praktik teknik di kampus.",
+    situationLabel: "Tantangan Lapangan",
+    solutionLabel: "Alur Kerja MQTify",
+    benefitLabel: "Hasil",
     items: [
       {
         id: "b2b",
-        badge: "Integrator & Pembuat Panel",
-        tag: "White-Label B2B",
-        title: "Aplikasi Monitoring Berlogo Sendiri, Tanpa Bikin Tim Software",
-        description: "Saat merakit panel atau instalasi otomasi pabrik, klien sering minta bisa lihat status mesin dari HP. Hadirkan aplikasi berlogo dan domain perusahaan Anda sendiri tanpa modal server jutaan rupiah.",
-        situation: "Klien pabrik ingin pantau status MCB dan beban motor lewat HP, tapi tim Anda fokusnya di elektrikal dan tidak punya programmer mobile.",
-        solution: "Cukup pasang gateway Modbus-ke-MQTT di dalam panel. Klien bisa langsung memantau operasional lewat aplikasi berlogo Anda, lengkap dengan proteksi slide-to-confirm.",
-        benefit: "Proyek selesai lebih cepat dan klien puas tanpa Anda perlu keluar modal gaji tim developer baru.",
+        badge: "Integrator & Panel Builder",
+        tag: "B2B White-Label",
+        title: "Portal Monitoring Bermerek Tanpa Perlu Merekrut Developer Mobile",
+        description: "Saat Anda mengintegrasikan otomasi pabrik atau merakit panel kontrol, klien mengharapkan akses dari ponsel. Hadirkan aplikasi dengan merek Anda sendiri tanpa menulis kode server dari nol.",
+        situation: "Klien pabrik meminta pemantauan power meter dan breaker lewat ponsel, tetapi tim Anda ahli di bidang kelistrikan dan PLC, bukan pengembangan aplikasi.",
+        solution: "Pasang gateway Modbus-ke-MQTT industri di dalam panel. Klien memantau mesin lewat aplikasi bermerek dengan proteksi geser-untuk-konfirmasi.",
+        benefit: "Berikan antarmuka digital yang rapi kepada klien tanpa satu pun developer aplikasi.",
         features: [
           {
-            title: "Brand & Domain Sendiri",
-            description: "Aplikasi Android (APK) dan web dashboard pakai logo serta domain khusus Anda",
-            code: "iot.perusahaananda.co.id"
+            title: "Merek dan Domain Anda",
+            description: "APK mobile dan portal web bermerek sesuai identitas dan domain perusahaan Anda.",
+            code: "iot.yourcompany.com"
           },
           {
-            title: "Data Tiap Klien Terpisah Rapi",
-            description: "Tiap proyek pabrik atau klien punya ruang kerja terisolasi sehingga data antar klien tidak akan pernah tercampur.",
+            title: "Isolasi Multi-Klien yang Ketat",
+            description: "Setiap klien pabrik disiapkan di workspace tersendiri sehingga telemetri dan kontrol tidak pernah tercampur.",
             code: null
           },
           {
-            title: "Aman untuk Mesin Industri",
-            description: "Dilengkapi slider konfirmasi, PIN proteksi tombol, riwayat data panjang, dan bantuan kustomisasi widget.",
+            title: "Pengaman Kelas Industri",
+            description: "Switch geser-untuk-konfirmasi, otorisasi PIN, riwayat diperpanjang, dan pengembangan widget khusus.",
             code: null
           }
         ],
         mockup: {
-          plantName: "Pabrik Karawang - Lini 2",
+          plantName: "Pabrik Karawang - Line 2",
           motorLabel: "Status Motor Konveyor",
           motorStatus: "Berjalan Normal",
           tempLabel: "Suhu Bearing",
-          vibLabel: "Vibrasi RMS",
+          vibLabel: "Getaran RMS",
           sliderLabel: "Geser untuk konfirmasi kontrol"
         }
       },
       {
         id: "agri",
-        badge: "Tambak & Pertanian Presisi",
-        tag: "Agrikultur & Akuakultur",
-        title: "Pantau Kualitas Air & Stok Tangki Tanpa Capek Ronda Keliling",
-        description: "Kadar oksigen (DO) tambak udang atau nutrisi greenhouse bisa drop mendadak di tengah malam. Pantau kondisi kolam 24 jam dan terima alarm darurat sebelum terjadi kematian massal.",
-        situation: "Sensor sudah dipasang di kolam, tapi pengelola tetap harus cek manual karena aplikasi biasa tidak membunyikan alarm kalau HP sedang standby.",
-        solution: "Server cloud memantau data 24 jam penuh. Saat kadar oksigen turun, HP pengelola langsung berdering kencang dan memberi tahu sisa pakan yang tersedia.",
-        benefit: "Mencegah gagal panen akibat penurunan oksigen mendadak tanpa harus begadang memandangi layar.",
+        badge: "Akuakultur & Pertanian",
+        tag: "Pertanian Presisi",
+        title: "Jaga Kualitas Air & Stok Pakan Tanpa Keliling Tengah Malam",
+        description: "Oksigen terlarut (DO) atau kondisi greenhouse bisa anjlok hanya dalam satu jam. Pantau parameter vital sepanjang waktu dan dibangunkan oleh peringatan sebelum ternak atau tanaman hilang.",
+        situation: "Sensor sudah terpasang di tambak, tetapi operator masih harus cek malam secara manual karena aplikasi biasa sering putus koneksi dan tidak membunyikan alarm saat ponsel terkunci.",
+        solution: "Server cloud mengevaluasi telemetri sepanjang waktu. Saat DO turun di bawah batas aman, ponsel operator berbunyi keras, dan dasbor menunjukkan berapa hari pakan tersisa di silo.",
+        benefit: "Tangkap masalah sebelum jadi kerugian, dan kurangi tenaga kerja malam hari dengan pengawasan otomatis yang andal.",
         features: [
           {
-            title: "Peringatan Otomatis Masuk HP",
-            description: "Alarm langsung bunyi di HP pengelola saat oksigen (DO), pH, atau suhu air keluar dari batas aman.",
+            title: "Notifikasi Push Instan",
+            description: "Alarm berbunyi di ponsel operator begitu DO, pH, atau suhu melewati batas aman.",
             code: null
           },
           {
-            title: "Widget Khusus Tambak & Tangki",
-            description: "Dilengkapi radar level air, grafik kelembaban tanah, dan perkiraan sisa hari persediaan pakan di silo.",
+            title: "Widget Khusus Lapangan",
+            description: "Komponen bawaan untuk radar kualitas air, profil kelembapan tanah, dan prakiraan stok silo pakan.",
             code: null
           },
           {
-            title: "Bisa Kontrol Kincir Jarak Jauh",
-            description: "Lihat tren harian kualitas air sekaligus nyalakan kincir atau pompa air langsung dari satu dashboard.",
+            title: "Kontrol Aktuator Jarak Jauh",
+            description: "Pantau tren kualitas air dan nyalakan kincir air atau pompa irigasi dengan aman dari satu dasbor.",
             code: null
           }
         ]
       },
       {
         id: "makers",
-        badge: "Mahasiswa, Peneliti & Maker",
-        tag: "Riset & Tugas Akhir",
-        title: "Fokus Sempurnakan Alat & Sensor, Tampilan Biar MQTify yang Tangani",
-        description: "Riset terhambat jika berminggu-minggu habis hanya untuk coding UI Android dan backend WebSocket. Hubungkan mikrokontroler Anda ke MQTify dan langsung dapatkan dashboard interaktif.",
-        situation: "Berminggu-minggu habis hanya untuk mendesain UI Android dan setting server, padahal fokus utamanya adalah riset hardware dan sensor.",
-        solution: "Kirim data JSON dari ESP32 ke MQTT, susun widget di aplikasi MQTify dalam hitungan menit, dan alat siap didemokan dengan tampilan profesional.",
-        benefit: "Sidang atau presentasi investor jadi lancar dengan UI yang rapi tanpa drama server mendadak mati.",
+        badge: "Mahasiswa, Lab & Maker",
+        tag: "Prototipe & R&D",
+        title: "Fokus Menyempurnakan Perangkat—Biar MQTify yang Urus UI",
+        description: "Riset sering macet karena berminggu-minggu habis untuk membuat aplikasi Android sekali pakai dan server WebSocket buatan sendiri. Hubungkan mikrokontroler Anda ke MQTify dan langsung lihat telemetrinya.",
+        situation: "Berminggu-minggu waktu berharga habis untuk mendesain UI mobile dan mengonfigurasi VPS cloud, alih-alih menyetel akurasi sensor dan firmware.",
+        solution: "Kirim JSON dari ESP32 ke MQTT, susun widget di aplikasi MQTify dalam hitungan menit, dan uji perangkat Anda dengan andal.",
+        benefit: "Presentasi proyek dan sidang yang mulus dengan dasbor profesional dan tanpa perawatan server.",
         features: [
           {
-            title: "Bebas Pakai Broker Sendiri (BYOB)",
-            description: "Gunakan broker gratisan atau self-hosted Mosquitto di laptop tanpa biaya sepeser pun.",
+            title: "Gunakan Broker Sendiri (BYOB)",
+            description: "Mulai gratis dengan Mosquitto self-hosted di jaringan lokal, atau broker publik saat pengujian di meja kerja.",
             code: null
           },
           {
-            title: "Tingkatkan ke Cloud Kapan Saja",
-            description: "Butuh pipa MQTT TLS aman atau mau sinkronisasi tampilan ke beberapa HP? Cukup upgrade akun tanpa ganti coding hardware.",
+            title: "Upgrade ke Cloud Tanpa Repot",
+            description: "Butuh keamanan TLS atau sinkronisasi antar-perangkat? Naik ke paket Cloud tanpa menyentuh firmware mikrokontroler.",
             code: null
           },
           {
-            title: "Tampilan Rapi untuk Sidang & Demo",
-            description: "Layout widget yang bersih dan responsif siap dipamerkan saat pengujian, pameran produk, atau sidang tugas akhir.",
+            title: "Layout Presentasi yang Rapi",
+            description: "Grid widget responsif yang rapi, siap untuk sidang, lomba, dan uji coba pengguna.",
             code: null
           }
         ]
@@ -408,10 +408,10 @@ export default {
     ]
   },
   pricing: {
-    swipeHint: "Geser ke samping untuk melihat paket lainnya",
-    eyebrow: "Pilihan Paket",
-    title: "Mulai Gratis, Upgrade Sesuai Skala Alat Anda",
-    subtitle: "Biaya transparan tanpa biaya tersembunyi. Mulai dari mode gratis mandiri sampai infrastruktur cloud khusus.",
+    swipeHint: "Geser ke samping untuk membandingkan semua paket",
+    eyebrow: "Paket & Harga",
+    title: "Mulai Gratis, Naik Paket Seiring Bertambahnya Perangkat",
+    subtitle: "Harga sederhana, dari mode lokal gratis hingga deployment white-label khusus. Upgrade hanya saat Anda butuh cloud.",
     billing: {
       monthly: "Bulanan",
       yearly: "Tahunan (Hemat 2 Bulan)",
@@ -426,20 +426,20 @@ export default {
         badge: "",
         highlighted: false,
         contactOnly: false,
-        description: "Cocok untuk penghobi tingkat lanjut, riset kampus, atau instalasi alat skala kecil.",
+        description: "Untuk maker tingkat lanjut, riset kampus, dan deployment lapangan awal yang butuh konektivitas jarak jauh.",
         monthlyPrice: "Rp 99.000",
         yearlyPrice: "Rp 990.000",
         limits: {
           devices: "Hingga 15 perangkat aktif",
-          retention: "Penyimpanan data 90 hari"
+          retention: "Retensi data 90 hari"
         },
         features: [
-          "Akses Broker MQTT Cloud (TLS Aman)",
-          "Notifikasi alarm in-app 24 jam non-stop",
-          "Kontrol geser (slide-to-confirm) & data 10Hz",
-          "Ekspor riwayat data ke format CSV"
+          "Broker MQTT Cloud Terkelola (TLS Aman)",
+          "Alarm latar belakang 24/7 dan peringatan push",
+          "Aktuator geser-untuk-konfirmasi dan stream 10Hz",
+          "Unduh log historis CSV"
         ],
-        cta: "Pilih Paket Maker / Pro"
+        cta: "Mulai dengan Maker / Pro"
       },
       {
         id: "business-core",
@@ -447,20 +447,20 @@ export default {
         badge: "Paling Populer",
         highlighted: true,
         contactOnly: false,
-        description: "Untuk operasional tambak komersial, greenhouse, dan lini mesin pabrik skala menengah.",
-        monthlyPrice: "Rp 299.000",
-        yearlyPrice: "Rp 2.990.000",
+        description: "Untuk tambak udang komersial, greenhouse, dan lini produksi pabrik skala menengah.",
+        monthlyPrice: "Rp299.000",
+        yearlyPrice: "Rp 2.990.000",  
         limits: {
           devices: "Hingga 75 perangkat aktif",
-          retention: "Penyimpanan data 365 hari"
+          retention: "Retensi data 365 hari"
         },
         features: [
-          "Semua fitur di paket Maker / Pro",
-          "Prediksi habisnya stok (Depletion Forecast)",
-          "Akses multi-pengguna & pembagian peran tim",
-          "Integrasi Webhook & Push Notification darurat"
+          "Semua fitur Maker / Pro",
+          "Prakiraan Stok Habis untuk silo & tangki",
+          "Akses multi-pengguna dan izin berbasis peran",
+          "Integrasi webhook dan peringatan darurat prioritas"
         ],
-        cta: "Pilih Paket Business Core"
+        cta: "Mulai dengan Business Core"
       },
       {
         id: "b2b-whitelabel",
@@ -468,63 +468,63 @@ export default {
         badge: "",
         highlighted: false,
         contactOnly: true,
-        description: "Untuk integrator sistem, pabrikan panel, dan penyedia solusi IoT industri.",
-        monthlyPrice: "Kustom",
-        yearlyPrice: "Kustom",
+        description: "Untuk system integrator, panel builder, dan penyedia solusi OEM IoT industri.",
+        monthlyPrice: "Custom",
+        yearlyPrice: "Custom",
         limits: {
-          devices: "Kapasitas alat tanpa batas",
-          retention: "Retensi khusus & kesepakatan SLA"
+          devices: "Kapasitas perangkat tanpa batas",
+          retention: "Retensi dan SLA sesuai kebutuhan"
         },
         features: [
-          "Aplikasi APK & Web berlogo dan domain sendiri",
-          "Isolasi akun terpisah per klien",
-          "Klaster broker privat khusus perusahaan",
-          "Dukungan teknis prioritas langsung dari engineer"
+          "APK dan portal web bermerek di domain Anda",
+          "Manajemen tenant terisolasi per klien",
+          "Cluster broker privat khusus",
+          "Dukungan engineering prioritas langsung"
         ],
-        cta: "Konsultasikan Kebutuhan"
+        cta: "Diskusikan Kebutuhan"
       }
     ],
     row2: [
       {
         id: "free-community",
-        name: "Gratis / Komunitas",
-        description: "Gunakan aplikasi mandiri gratis selamanya dengan menghubungkan ke broker MQTT Anda sendiri (LAN / VPS).",
+        name: "Free / Community",
+        description: "Gunakan aplikasi klien lokal gratis selamanya, hingga 3 perangkat, dengan broker MQTT self-hosted atau LAN milik Anda.",
         price: "Rp 0",
-        limits: "Maksimal 3 perangkat · Tanpa penyimpanan cloud",
+        limits: "Hingga 3 perangkat · Tanpa retensi cloud",
         features: [
-          "Bisa jalan di jaringan lokal tanpa internet",
-          "Widget pemantauan standar & inspeksi topik MQTT"
+          "Berjalan offline di jaringan lokal tanpa internet",
+          "Widget dasbor standar dan topic inspector live"
         ],
-        cta: "Mulai Gratis Sekarang"
+        cta: "Mulai Gratis"
       },
       {
         id: "broker-only",
-        name: "Broker Cloud",
-        description: "Butuh Broker MQTT TLS aman dan terkelola tanpa perlu menggunakan dashboard visual kami.",
+        name: "Cloud Broker Mandiri",
+        description: "Broker MQTT TLS aman tanpa dasbor visual kami, untuk kebutuhan integrasi eksternal.",
         monthlyPrice: "Rp 49.000",
         yearlyPrice: "Rp 490.000",
-        limits: "Hingga 50 koneksi aktif · Jaminan Uptime 99.9%",
+        limits: "Hingga 50 koneksi aktif · SLA Uptime 99,9%",
         features: [
-          "Namespace topik privat & autentikasi token",
-          "Mendukung MQTT versi v3.1.1 & v5.0"
+          "Namespace topic privat dan autentikasi token",
+          "Kompatibel dengan MQTT v3.1.1 dan v5.0"
         ],
         cta: "Pilih Broker Saja"
       }
     ]
   },
   consultation: {
-    eyebrow: "Tanya Tim Teknis",
-    title: "Mau Pastikan Alat Anda Cocok dengan MQTify?",
+    eyebrow: "Konsultasi Teknis",
+    title: "Belum yakin perangkat Anda cocok dengan MQTify?",
     description:
-      "Ceritakan jenis sensor, mikrokontroler, atau protokol yang Anda pakai. Tim engineer kami siap bantu jelaskan cara integrasinya yang paling efisien.",
+      "Beri tahu kami sensor, mikrokontroler, atau PLC yang Anda gunakan. Tim engineering kami akan menyusun skema MQTT yang paling rapi dan efisien untuk setup Anda.",
     whatsappMessage:
-      "Halo tim MQTify, saya ingin diskusi teknis mengenai integrasi alat IoT kami dengan dashboard MQTify.",
+      "Halo tim MQTify, saya ingin berdiskusi soal kompatibilitas teknis perangkat IoT kami dengan dasbor MQTify.",
     cta: "Chat via WhatsApp",
-    note: "Langsung terhubung dengan tim teknis kami—tanpa basa-basi marketing."
+    note: "Dibalas langsung oleh tim teknis kami—bukan bot pemasaran otomatis."
   },
   footer: {
     tagline:
-      "Aplikasi dashboard IoT berbasis MQTT untuk pemantauan real-time dan kendali alat jarak jauh.",
+      "Aplikasi dasbor IoT berbasis MQTT untuk pemantauan real-time dan kendali perangkat lapangan jarak jauh.",
     copyrightPrefix: "©",
     copyrightSuffix: "MQTify. Hak cipta dilindungi."
   }

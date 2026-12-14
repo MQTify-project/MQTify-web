@@ -4,10 +4,22 @@ export function useScrollReveal() {
   let observer = null;
 
   onMounted(() => {
+    const targets = document.querySelectorAll('[data-reveal]');
+    if (!targets.length) return;
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('[data-reveal]').forEach((el) => {
-        el.classList.remove('opacity-0', 'translate-y-8', 'translate-x-12', '-translate-x-12');
-        el.classList.add('opacity-100', 'translate-y-0', 'translate-x-0');
+      targets.forEach((el) => {
+        el.classList.remove(
+          'opacity-0',
+          'translate-y-8',
+          'translate-x-12',
+          '-translate-x-12',
+          'reveal-fade-up',
+          'reveal-fade-left',
+          'reveal-fade-right',
+          'reveal-scale-up'
+        );
+        el.classList.add('reveal-active', 'opacity-100', 'translate-y-0', 'translate-x-0');
       });
       return;
     }
@@ -16,22 +28,21 @@ export function useScrollReveal() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            // Remove initial offset and hidden opacity
-            entry.target.classList.remove('opacity-0', 'translate-y-8', 'translate-x-12', '-translate-x-12');
-            entry.target.classList.add('opacity-100', 'translate-y-0', 'translate-x-0');
-            observer.unobserve(entry.target); // Animate only once
+            // Scrolled into view (forward or reverse)
+            entry.target.classList.add('reveal-active');
+          } else {
+            // Reset state when scrolled out so it can re-animate
+            entry.target.classList.remove('reveal-active');
           }
         });
       },
       {
-        threshold: 0.15,
+        threshold: 0.12,
         rootMargin: '0px 0px -40px 0px'
       }
     );
 
-    document.querySelectorAll('[data-reveal]').forEach((el) => {
-      observer.observe(el);
-    });
+    targets.forEach((el) => observer.observe(el));
   });
 
   onUnmounted(() => {
