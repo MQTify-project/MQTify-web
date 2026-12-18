@@ -54,10 +54,10 @@ onMounted(async () => {
 
 <template>
   <section
-    class="min-h-[80vh] py-12 lg:py-20 px-gutter-mobile lg:px-margin bg-surface">
-    <div class="max-w-7xl mx-auto space-y-10">
+    class="min-h-[80vh] pt-10 pb-14 lg:pt-12 lg:pb-20 px-gutter-mobile lg:px-margin bg-surface">
+    <div class="max-w-7xl mx-auto space-y-8">
       <!-- Page Header -->
-      <div class="max-w-3xl space-y-3">
+      <div class="max-w-3xl mx-auto space-y-3 text-center">
         <span
           class="font-mono text-xs uppercase tracking-wider text-primary font-bold">
           {{ locale === "id" ? "Katalog Solusi IoT" : "IoT Solutions Catalog" }}
@@ -83,7 +83,7 @@ onMounted(async () => {
       <!-- Category Filter Bar -->
       <div
         v-if="!loading && solutions.length"
-        class="flex flex-wrap items-center gap-2">
+        class="flex flex-wrap items-center justify-center gap-2">
         <button
           v-for="cat in categories"
           :key="cat"
@@ -102,7 +102,7 @@ onMounted(async () => {
       <!-- Loading Skeletons -->
       <div
         v-if="loading"
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
         <div
           v-for="n in 3"
           :key="n"
@@ -149,7 +149,7 @@ onMounted(async () => {
       </div>
 
       <!-- Solutions Card Grid -->
-      <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
         <RouterLink
           v-for="item in filteredSolutions"
           :key="item.id"
