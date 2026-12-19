@@ -152,12 +152,16 @@ onUnmounted(() => {
           <!-- Desktop Technical Chat CTA with Interactive Micro-Animations -->
           <RouterLink
             to="/#consultation"
-            class="group relative hidden lg:inline-flex items-center justify-center gap-1.5 font-label-md text-xs font-semibold rounded-full overflow-hidden transition-all duration-300 active:scale-95 shadow-sm hover:shadow-[0_0_20px_rgba(16,185,129,0.35)]"
-            :class="scrollProgress > 0.5 ? 'px-4 py-1.5' : 'px-5 py-2'"
+            class="group relative hidden lg:inline-flex items-center justify-center gap-1.5 font-label-md text-xs font-semibold rounded-full overflow-hidden transition-all duration-300 active:scale-95 shadow-sm"
+            :class="[
+              scrollProgress > 0.5 ? 'px-4 py-1.5' : 'px-5 py-2',
+              isDark ? 'hover:shadow-[0_0_20px_rgba(16,185,129,0.35)]' : 'hover:shadow-[0_0_20px_rgba(29,78,216,0.35)]',
+            ]"
           >
             <!-- Glowing gradient background with smooth hover transition -->
             <span
-              class="absolute inset-0 bg-gradient-to-r from-emerald-600 via-primary-container to-emerald-500 transition-transform duration-500 ease-out group-hover:scale-105"
+              class="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105"
+              :class="isDark ? 'bg-gradient-to-r from-emerald-600 via-primary-container to-emerald-500' : 'bg-primary-container'"
             ></span>
 
             <!-- Shimmer sweep beam that travels across on hover -->
