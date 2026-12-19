@@ -104,11 +104,14 @@ onMounted(async () => {
         v-if="loading"
         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
         <div
-          v-for="n in 3"
+          v-for="n in 4"
           :key="n"
-          class="rounded-2xl bg-surface-container-lowest border border-outline-variant/25 overflow-hidden animate-pulse">
-          <div class="h-48 bg-surface-container"></div>
-          <div class="p-5 space-y-3">
+          class="rounded-2xl bg-surface-container-lowest border border-outline-variant/25 overflow-hidden animate-pulse"
+          :class="n === 1 ? 'md:col-span-2 lg:col-span-3 md:flex' : ''">
+          <div
+            class="h-48 bg-surface-container"
+            :class="n === 1 ? 'md:w-1/2 md:h-auto md:min-h-[20rem]' : ''"></div>
+          <div class="p-5 space-y-3" :class="n === 1 ? 'md:flex-1' : ''">
             <div class="h-4 w-24 bg-surface-container rounded"></div>
             <div class="h-6 w-3/4 bg-surface-container rounded"></div>
             <div class="h-4 w-full bg-surface-container rounded"></div>
@@ -151,33 +154,46 @@ onMounted(async () => {
       <!-- Solutions Card Grid -->
       <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
         <RouterLink
-          v-for="item in filteredSolutions"
+          v-for="(item, index) in filteredSolutions"
           :key="item.id"
           :to="`/solutions/${item.slug}`"
-          class="group rounded-2xl bg-surface-container-lowest border border-outline-variant/30 overflow-hidden shadow-sm hover:shadow-lg hover:border-primary/40 transition-all duration-300 flex flex-col">
+          class="group rounded-2xl bg-surface-container-lowest border border-outline-variant/30 overflow-hidden shadow-sm hover:shadow-lg hover:border-primary/40 transition-all duration-300 flex flex-col"
+          :class="index === 0 ? 'md:col-span-2 lg:col-span-3 md:flex-row' : ''">
           <!-- Cover Image -->
           <div
-            class="relative aspect-[16/10] bg-surface-container overflow-hidden">
+            class="relative aspect-[16/10] bg-surface-container overflow-hidden"
+            :class="index === 0 ? 'md:w-1/2 md:shrink-0 md:aspect-auto md:min-h-[20rem]' : ''">
             <img
               v-if="item.cover_image_url"
               :src="item.cover_image_url"
               :alt="getTitle(item)"
               loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <div
               v-else
-              class="w-full h-full flex items-center justify-center text-on-surface-variant/40">
+              class="absolute inset-0 flex items-center justify-center text-on-surface-variant/40">
               <span class="material-symbols-outlined text-[42px]">hub</span>
             </div>
+            <div
+              v-if="item.cover_image_url"
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-70% to-surface-container-lowest"
+              :class="index === 0 ? 'md:bg-gradient-to-r' : ''"></div>
             <span
-              class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/30 font-mono text-[10px] font-bold uppercase text-primary">
+              v-if="index !== 0"
+              class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/30 font-mono text-[10px] font-bold uppercase text-primary">
               {{ item.category }}
             </span>
           </div>
 
           <!-- Card Body -->
-          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4" :class="index === 0 ? 'md:p-8' : ''">
             <div class="space-y-2">
+              <span
+                v-if="index === 0"
+                class="inline-block px-2.5 py-1 rounded-full bg-surface-container-lowest/90 border border-outline-variant/30 font-mono text-[10px] font-bold uppercase text-primary">
+                {{ item.category }}
+              </span>
               <h2
                 class="font-headline-sm text-lg text-on-surface font-bold group-hover:text-primary transition-colors leading-snug">
                 {{ getTitle(item) }}
