@@ -13,10 +13,10 @@ const handleSelect = (plan) => {
 </script>
 
 <template>
-  <section class="bg-surface px-gutter-mobile py-12 sm:py-16 lg:px-margin lg:py-20">
+  <section class="bg-surface px-gutter-mobile pt-10 pb-12 sm:pt-12 sm:pb-16 lg:px-margin lg:pt-12 lg:pb-20">
     <div class="mx-auto max-w-7xl space-y-14 sm:space-y-20">
       <header class="mx-auto max-w-3xl space-y-4 text-center">
-        <p class="font-label-md text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+        <p class="font-label-md text-sm font-semibold uppercase tracking-[0.16em] text-primary">
           {{ t.pricingPage.eyebrow }}
         </p>
         <h1 class="font-headline-lg text-3xl font-bold leading-tight text-on-surface sm:text-headline-lg">
