@@ -512,6 +512,158 @@ export default {
       }
     ]
   },
+  pricingPage: {
+    eyebrow: "Harga",
+    title: "Harga transparan sesuai skala IoT Anda",
+    subtitle: "Tanpa kontrak mengikat. Tanpa biaya tersembunyi.",
+    billing: {
+      annual: "Hemat 2 Bulan Tahunan",
+      monthly: "Tagihan Bulanan",
+      toggle: "Tagihan Bulanan",
+      perMonth: "/ bulan",
+      perYear: "/ tahun",
+      forever: "selamanya",
+      save: "Hemat",
+      effectivePerMonth: "efektif / bulan"
+    },
+    plans: [
+      {
+        id: "free-community",
+        name: "Free / Community",
+        monthlyPrice: "Rp 0",
+        yearlyPrice: "Rp 0",
+        free: true,
+        contactOnly: false,
+        highlighted: false,
+        badge: "",
+        cta: "Mulai Gratis",
+        summary: "Untuk pengguna lokal dengan broker MQTT self-hosted atau LAN sendiri.",
+        features: [
+          "Aplikasi klien lokal gratis (HP, tablet, desktop)",
+          "Hingga 3 perangkat",
+          "Gunakan broker self-hosted atau LAN sendiri"
+        ]
+      },
+      {
+        id: "broker-only",
+        name: "Cloud Broker Mandiri",
+        monthlyPrice: "Rp 49.000",
+        yearlyPrice: "Rp 490.000",
+        annualSavings: "Rp 98.000",
+        effectiveMonthly: "Rp 40.833",
+        free: false,
+        contactOnly: false,
+        highlighted: false,
+        badge: "",
+        cta: "Pilih Broker Saja",
+        summary: "Untuk integrasi eksternal yang membutuhkan broker MQTT TLS tanpa dasbor visual.",
+        features: [
+          "Hingga 50 koneksi aktif",
+          "Broker cloud MQTT TLS headless",
+          "Namespace topic privat dan autentikasi token"
+        ]
+      },
+      {
+        id: "maker-pro",
+        name: "Maker / Pro",
+        monthlyPrice: "Rp 99.000",
+        yearlyPrice: "Rp 990.000",
+        annualSavings: "Rp 198.000",
+        effectiveMonthly: "Rp 82.500",
+        free: false,
+        contactOnly: false,
+        highlighted: false,
+        badge: "",
+        cta: "Mulai dengan Maker / Pro",
+        summary: "Untuk maker tingkat lanjut, riset kampus, dan deployment lapangan awal.",
+        features: [
+          "Hingga 15 perangkat aktif",
+          "Retensi data cloud 90 hari",
+          "Broker terkelola, alarm 24/7, dan log CSV"
+        ]
+      },
+      {
+        id: "business-core",
+        name: "Business Core",
+        monthlyPrice: "Rp 299.000",
+        yearlyPrice: "Rp 2.990.000",
+        annualSavings: "Rp 598.000",
+        effectiveMonthly: "Rp 249.167",
+        free: false,
+        contactOnly: false,
+        highlighted: true,
+        badge: "Paling Populer",
+        cta: "Mulai dengan Business Core",
+        summary: "Untuk tambak komersial, greenhouse, dan lini produksi industri skala menengah.",
+        features: [
+          "Hingga 75 perangkat aktif",
+          "Retensi data cloud 365 hari",
+          "Fitur Maker / Pro plus tim dan peringatan prioritas"
+        ]
+      },
+      {
+        id: "b2b-whitelabel",
+        name: "B2B White-Label",
+        monthlyPrice: "Custom",
+        yearlyPrice: "Custom",
+        annualSavings: "",
+        effectiveMonthly: "",
+        free: false,
+        contactOnly: true,
+        contactLabel: "Custom",
+        highlighted: false,
+        badge: "",
+        cta: "Diskusikan Kebutuhan",
+        summary: "Untuk system integrator, panel builder, dan penyedia solusi OEM IoT industri.",
+        features: [
+          "APK dan portal web bermerek di domain Anda",
+          "Broker privat khusus dan tenant terisolasi",
+          "SLA kustom dan dukungan engineering prioritas"
+        ]
+      }
+    ],
+    comparisonTitle: "Matriks Perbandingan Fitur Lengkap",
+    comparisonHint: "Di layar kecil, geser ke samping untuk membandingkan kelima paket.",
+    featureColumn: "Aspek / Fitur",
+    included: "Termasuk",
+    comparisonGroups: [
+      {
+        title: "Kapasitas Perangkat & Visualisasi",
+        rows: [
+          { label: "Kapasitas Perangkat / Koneksi", values: ["Hingga 3 perangkat", "Hingga 50 koneksi aktif", "Hingga 15 perangkat aktif", "Hingga 75 perangkat aktif", "Kapasitas perangkat tanpa batas"] },
+          { label: "Aplikasi Klien & Dasbor Visual", values: ["Aplikasi klien lokal (HP, tablet, desktop)", "— (headless tanpa dasbor visual)", "Aplikasi klien & dasbor cloud", "Aplikasi klien & dasbor cloud", "APK & portal web bermerek di domain Anda"] },
+          { label: "Widget Dasbor & Streaming", values: ["Widget standar & topic inspector live", "—", "Widget lanjutan & stream 10Hz", "Semua fitur Maker / Pro & stream 10Hz", "Semua widget + kustomisasi sesuai kebutuhan"] },
+          { label: "Kontrol Keamanan Aktuator", values: ["Kontrol standar", "—", true, true, true] },
+          { label: "Operasi Offline Jaringan Lokal", values: [true, "—", "Konektivitas jarak jauh via Cloud", "Konektivitas jarak jauh via Cloud", "Konektivitas jarak jauh / privat"] }
+        ]
+      },
+      {
+        title: "Infrastruktur MQTT & Retensi Data",
+        rows: [
+          { label: "Tipe MQTT Broker", values: ["Broker MQTT self-hosted / LAN milik Anda", "Broker MQTT Cloud TLS (Headless)", "Broker MQTT Cloud Terkelola (TLS Aman)", "Broker MQTT Cloud Terkelola (TLS Aman)", "Cluster broker privat khusus"] },
+          { label: "Kompatibilitas Protokol & Keamanan", values: ["Sesuai broker lokal / self-hosted", "MQTT v3.1.1 & v5.0, namespace privat & token", "MQTT v3.1.1 & v5.0 (TLS Aman)", "MQTT v3.1.1 & v5.0 (TLS Aman)", "Dedicated TLS & isolasi per tenant"] },
+          { label: "Retensi Log Data Historis", values: ["— (tanpa retensi cloud)", "— (tanpa retensi cloud)", "90 Hari", "365 Hari", "Sesuai kebutuhan (Custom)"] },
+          { label: "Unduh Log Historis CSV", values: ["—", "—", true, true, true] },
+          { label: "Prakiraan Stok Habis (Silo & Tangki)", values: ["—", "—", "—", true, true] }
+        ]
+      },
+      {
+        title: "Alarm, Kolaborasi & Dukungan",
+        rows: [
+          { label: "Alarm Latar Belakang 24/7 & Push", values: ["—", "—", "Alarm 24/7 & peringatan push", "Alarm 24/7 + peringatan darurat prioritas", "Alarm 24/7 + peringatan darurat prioritas"] },
+          { label: "Integrasi Webhook", values: ["—", "Integrasi eksternal via MQTT", "—", true, "Integrasi webhook & kebutuhan kustom"] },
+          { label: "Akses Multi-Pengguna & Peran", values: ["1 pengguna (lokal)", "Autentikasi token", "1 pengguna", true, "Manajemen tenant terisolasi per klien"] },
+          { label: "B2B White-Label (APK & Domain)", values: ["—", "—", "—", "—", true] },
+          { label: "SLA Uptime & Dukungan Teknis", values: ["Komunitas", "SLA uptime 99,9%", "Dukungan standar", "Peringatan darurat prioritas", "SLA sesuai kebutuhan & dukungan engineering prioritas langsung"] }
+        ]
+      }
+    ],
+    coverageTitle: "Ringkasan Cakupan Fitur",
+    coverageRows: [
+      { label: "Jumlah Fitur Aktif (dari 15 Aspek)", values: ["9 / 15", "7 / 15", "12 / 15", "14 / 15", "15 / 15"] },
+      { label: "Persentase Kelengkapan Fitur", values: ["60,0%", "46,7%", "80,0%", "93,3%", "100,0%"] }
+    ]
+  },
   consultation: {
     eyebrow: "Konsultasi Teknis",
     title: "Belum yakin perangkat Anda cocok dengan MQTify?",

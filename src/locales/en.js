@@ -512,6 +512,158 @@ export default {
       }
     ]
   },
+  pricingPage: {
+    eyebrow: "Pricing",
+    title: "Transparent pricing that scales with your IoT",
+    subtitle: "No binding contracts. No hidden fees.",
+    billing: {
+      annual: "Save 2 Months Annually",
+      monthly: "Monthly billing",
+      toggle: "Monthly billing",
+      perMonth: "/ month",
+      perYear: "/ year",
+      forever: "forever",
+      save: "Save",
+      effectivePerMonth: "effective / month"
+    },
+    plans: [
+      {
+        id: "free-community",
+        name: "Free / Community",
+        monthlyPrice: "Rp 0",
+        yearlyPrice: "Rp 0",
+        free: true,
+        contactOnly: false,
+        highlighted: false,
+        badge: "",
+        cta: "Start Free",
+        summary: "For local users with their own self-hosted or LAN MQTT broker.",
+        features: [
+          "Free local client app for phone, tablet, and desktop",
+          "Up to 3 devices",
+          "Use your own self-hosted or LAN broker"
+        ]
+      },
+      {
+        id: "broker-only",
+        name: "Standalone Cloud Broker",
+        monthlyPrice: "Rp 49,000",
+        yearlyPrice: "Rp 490,000",
+        annualSavings: "Rp 98,000",
+        effectiveMonthly: "Rp 40,833",
+        free: false,
+        contactOnly: false,
+        highlighted: false,
+        badge: "",
+        cta: "Choose Broker Only",
+        summary: "For external integrations that need a secure MQTT broker without a visual dashboard.",
+        features: [
+          "Up to 50 active connections",
+          "Headless cloud MQTT TLS broker",
+          "Private topic namespace and token authentication"
+        ]
+      },
+      {
+        id: "maker-pro",
+        name: "Maker / Pro",
+        monthlyPrice: "Rp 99,000",
+        yearlyPrice: "Rp 990,000",
+        annualSavings: "Rp 198,000",
+        effectiveMonthly: "Rp 82,500",
+        free: false,
+        contactOnly: false,
+        highlighted: false,
+        badge: "",
+        cta: "Start with Maker / Pro",
+        summary: "For advanced makers, university research, and early field deployments.",
+        features: [
+          "Up to 15 active devices",
+          "90-day cloud data retention",
+          "Managed broker, 24/7 alarms, and CSV logs"
+        ]
+      },
+      {
+        id: "business-core",
+        name: "Business Core",
+        monthlyPrice: "Rp 299,000",
+        yearlyPrice: "Rp 2,990,000",
+        annualSavings: "Rp 598,000",
+        effectiveMonthly: "Rp 249,167",
+        free: false,
+        contactOnly: false,
+        highlighted: true,
+        badge: "Most Popular",
+        cta: "Start with Business Core",
+        summary: "For commercial farms, greenhouses, and mid-sized industrial lines.",
+        features: [
+          "Up to 75 active devices",
+          "365-day cloud data retention",
+          "Maker / Pro features plus teams and priority alerts"
+        ]
+      },
+      {
+        id: "b2b-whitelabel",
+        name: "B2B White-Label",
+        monthlyPrice: "Custom",
+        yearlyPrice: "Custom",
+        annualSavings: "",
+        effectiveMonthly: "",
+        free: false,
+        contactOnly: true,
+        contactLabel: "Custom",
+        highlighted: false,
+        badge: "",
+        cta: "Discuss Requirements",
+        summary: "For system integrators, panel builders, and industrial IoT OEM providers.",
+        features: [
+          "Branded APK and web portal on your domain",
+          "Dedicated private broker and isolated tenants",
+          "Custom SLA and priority engineering support"
+        ]
+      }
+    ],
+    comparisonTitle: "Full feature comparison",
+    comparisonHint: "On small screens, swipe horizontally to compare all five plans.",
+    featureColumn: "Feature",
+    included: "Included",
+    comparisonGroups: [
+      {
+        title: "Device capacity & visualization",
+        rows: [
+          { label: "Device capacity / connections", values: ["Up to 3 devices", "Up to 50 active connections", "Up to 15 active devices", "Up to 75 active devices", "Unlimited device capacity"] },
+          { label: "Client app & visual dashboard", values: ["Local client app (phone, tablet, desktop)", "— (headless; no visual dashboard)", "Client app & cloud dashboard", "Client app & cloud dashboard", "Branded APK & web portal on your domain"] },
+          { label: "Dashboard widgets & streaming", values: ["Standard widgets & live topic inspector", "—", "Advanced widgets & 10Hz stream", "All Maker / Pro features & 10Hz stream", "All widgets + custom configuration"] },
+          { label: "Actuator security controls", values: ["Standard controls", "—", true, true, true] },
+          { label: "Offline operation on local networks", values: [true, "—", "Remote cloud connectivity", "Remote cloud connectivity", "Remote / private connectivity"] }
+        ]
+      },
+      {
+        title: "MQTT infrastructure & data retention",
+        rows: [
+          { label: "MQTT broker type", values: ["Your self-hosted / LAN broker", "Cloud MQTT TLS broker (headless)", "Managed cloud MQTT broker (secure TLS)", "Managed cloud MQTT broker (secure TLS)", "Dedicated private broker cluster"] },
+          { label: "Protocol compatibility & security", values: ["Depends on your local / self-hosted broker", "MQTT v3.1.1 & v5.0, private namespace & token", "MQTT v3.1.1 & v5.0 (secure TLS)", "MQTT v3.1.1 & v5.0 (secure TLS)", "Dedicated TLS & tenant isolation"] },
+          { label: "Historical log retention", values: ["— (no cloud retention)", "— (no cloud retention)", "90 days", "365 days", "Custom"] },
+          { label: "Download historical CSV logs", values: ["—", "—", true, true, true] },
+          { label: "Depletion forecast (silos & tanks)", values: ["—", "—", "—", true, true] }
+        ]
+      },
+      {
+        title: "Alerts, collaboration & support",
+        rows: [
+          { label: "24/7 background alarms & push", values: ["—", "—", "24/7 alarms & push alerts", "24/7 alarms + priority emergency alerts", "24/7 alarms + priority emergency alerts"] },
+          { label: "Webhook integration", values: ["—", "External integration via MQTT", "—", "Webhook integration", "Webhook integration & custom requirements"] },
+          { label: "Multi-user access & roles", values: ["1 local user", "Token authentication", "1 user", "Multi-user access & role permissions", "Isolated tenant management per client"] },
+          { label: "B2B white-label (APK & domain)", values: ["—", "—", "—", "—", "Branded APK & web portal on your domain"] },
+          { label: "Uptime SLA & technical support", values: ["Community", "99.9% uptime SLA", "Standard support", "Priority emergency alerts", "Custom SLA & direct priority engineering support"] }
+        ]
+      }
+    ],
+    coverageTitle: "Feature coverage summary",
+    coverageRows: [
+      { label: "Included features (out of 15)", values: ["9 / 15", "7 / 15", "12 / 15", "14 / 15", "15 / 15"] },
+      { label: "Feature completeness", values: ["60.0%", "46.7%", "80.0%", "93.3%", "100.0%"] }
+    ]
+  },
   consultation: {
     eyebrow: "Technical Inquiry",
     title: "Not Sure Your Hardware Will Work with MQTify?",
