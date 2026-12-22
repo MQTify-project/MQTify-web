@@ -59,7 +59,7 @@ onMounted(async () => {
       <!-- Page Header -->
       <div class="max-w-3xl mx-auto space-y-3 text-center">
         <span
-          class="font-mono text-xs uppercase tracking-wider text-primary font-bold">
+          class="font-label-md text-sm uppercase tracking-[0.16em] text-primary font-semibold">
           {{ locale === "id" ? "Katalog Solusi IoT" : "IoT Solutions Catalog" }}
         </span>
         <h1
