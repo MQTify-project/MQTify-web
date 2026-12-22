@@ -514,7 +514,7 @@ export default {
   },
   pricingPage: {
     eyebrow: "Harga",
-    title: "Harga transparan sesuai skala IoT Anda",
+    title: "Harga Transparan Sesuai Skala IoT Anda",
     subtitle: "Tanpa kontrak mengikat. Tanpa biaya tersembunyi.",
     billing: {
       annual: "Hemat 2 Bulan Tahunan",

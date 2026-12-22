@@ -514,7 +514,7 @@ export default {
   },
   pricingPage: {
     eyebrow: "Pricing",
-    title: "Transparent pricing that scales with your IoT",
+    title: "Transparent Pricing That Scales With Your IoT",
     subtitle: "No binding contracts. No hidden fees.",
     billing: {
       annual: "Save 2 Months Annually",
